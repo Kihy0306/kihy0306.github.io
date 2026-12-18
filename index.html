@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>고광일 · 주현영 — 2027. 03. 06</title>
 <meta name="description" content="2027년 3월 6일 토요일 낮 12시, 부천 세이브존 라비에벨 오페라홀. 고광일과 주현영의 결혼식에 초대합니다.">
-<meta name="theme-color" content="#FCF8F2">
+<meta name="theme-color" content="#FFFFFF">
 <meta property="og:title" content="광일♥현영 결혼합니다">
 <meta property="og:description" content="2027.03.06 (토) 12:00 부천 라비에벨">
 <meta property="og:image" content="https://kihy0306.github.io/assets/new/kakao-share.jpg">
@@ -23,14 +23,15 @@
 @font-face{font-family:'Parisienne';src:url('assets/fonts/parisienne.woff2') format('woff2');font-weight:400;font-display:swap}
 
 :root{
-  --paper:#FCF8F2;
-  --paper-2:#F7F0E4;
-  --card:#FFFDF9;
+  --paper:#FFFFFF;
+  --paper-2:#FAFAFA;
+  --card:#FFFFFF;
+  --field:#F6F6F6;
   --ink:#221E1A;
   --ink-2:#2A241E;
   --ink-3:#4A4138;
-  --line:#E8DDCB;
-  --line-2:#EFE7D9;
+  --line:#ECECEC;
+  --line-2:#F0F0F0;
   --orange:#B8702A;
   --red:#A6402F;
   --kr:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
@@ -40,7 +41,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 html.lock,html.lock body{overflow:hidden}
-body{margin:0;background:#EDE6D9;font-family:var(--kr);color:var(--ink);
+body{margin:0;background:#F1F1F1;font-family:var(--kr);color:var(--ink);
   font-size:13px;line-height:1.9;font-weight:400;letter-spacing:.01em;
   -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
 img{display:block;max-width:100%}
@@ -51,7 +52,7 @@ a{color:inherit;text-decoration:none}
 :focus-visible{outline:1px solid var(--orange);outline-offset:3px}
 
 .page{position:relative;max-width:480px;margin:0 auto;background:var(--paper);overflow-x:hidden;
-  box-shadow:0 0 80px rgba(80,60,40,.18)}
+  box-shadow:0 0 80px rgba(0,0,0,.10)}
 @media (min-width:520px){ .page{background-image:none} }
 
 /* 공통 타이포 */
@@ -66,7 +67,7 @@ a{color:inherit;text-decoration:none}
 .hero{position:relative;height:min(86vh,730px);min-height:520px;overflow:hidden;background:#E9E3D4}
 .hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 46%}
 .hero::before{content:"";position:absolute;left:0;right:0;top:0;height:42%;z-index:1;
-  background:linear-gradient(180deg,rgba(252,248,242,.55) 0%,rgba(252,248,242,.22) 52%,rgba(252,248,242,0) 100%)}
+  background:linear-gradient(180deg,rgba(255,255,255,.58) 0%,rgba(255,255,255,.24) 52%,rgba(255,255,255,0) 100%)}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;z-index:1;
   background:linear-gradient(0deg,rgba(26,17,10,.52) 0%,rgba(26,17,10,.22) 44%,rgba(26,17,10,0) 88%)}
 .hero .title{position:absolute;left:62%;right:auto;top:26px;width:66%;max-width:268px;z-index:2;
@@ -89,8 +90,8 @@ a{color:inherit;text-decoration:none}
 /* ── bgm ─────────────────────────────────────────── */
 .bgm{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;z-index:60;
   width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  background:rgba(255,253,248,.86);color:#8A6A46;backdrop-filter:blur(6px);
-  box-shadow:0 4px 12px -6px rgba(60,40,20,.5),0 0 0 1px rgba(160,120,70,.22)}
+  background:rgba(255,255,255,.92);color:#8A6A46;backdrop-filter:blur(6px);
+  box-shadow:0 4px 12px -6px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.07)}
 @media (min-width:520px){.bgm{right:calc(50% - 240px + 16px)}}
 .bgm svg{width:11px;height:11px;display:block}
 .bgm .i-pause{display:none}
@@ -108,25 +109,33 @@ a{color:inherit;text-decoration:none}
 .invite .letter{display:block;width:86%;max-width:330px;margin:34px auto 0;mix-blend-mode:multiply;opacity:.94}
 .invite .letter img{width:100%;height:auto}
 
-/* ── 3. D-day 달력 ───────────────────────────────── */
-.savedate{padding:70px 30px 74px;text-align:center;background:var(--paper-2)}
-.savedate .yr{font-family:var(--en);font-size:30px;letter-spacing:.20em;text-indent:.20em;
-  color:var(--ink);margin-top:16px;line-height:1}
-.cal{width:100%;max-width:318px;margin:26px auto 0;border-collapse:collapse;table-layout:fixed}
-.cal th{font-weight:500;font-size:10.5px;letter-spacing:.1em;color:var(--ink-3);padding-bottom:12px}
-.cal th.sun{color:#B9705F}
-.cal th.sat{color:#7E8CA0}
-.cal td{text-align:center;height:40px;font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
-.cal td.dim{color:transparent}
-.cal .day6{position:relative;height:40px}
-.cal .day6 .stamp{position:absolute;left:calc(50% + 1px);top:50%;width:40px;height:36px;transform:translate(-50%,-53%);pointer-events:none}
-.cal .day6 span{position:relative;z-index:1;color:var(--red);font-weight:500;font-size:13px}
-.dline{margin-top:22px;font-size:12.5px;letter-spacing:.06em;color:var(--ink)}
-.dline b{font-weight:500}
-.dday{margin-top:18px;font-family:var(--en);font-size:34px;line-height:1;letter-spacing:.06em;color:var(--orange)}
+/* ── 3. 하트 달력 (Save the Date) ─────────────────── */
+.savedate{padding:66px 0 74px;text-align:center;background:var(--paper-2)}
+.savedate .eyebrow{padding:0 30px}
+.hcal{position:relative;margin-top:4px}
+.hcal-top{padding:0 30px}
+.hcal-clock{width:44px;height:44px;margin:0 auto;display:block}
+.hmon{font-family:var(--sc);font-size:66px;line-height:.95;color:#EBAEB9;margin-top:2px;letter-spacing:.01em}
+.hcal-body{position:relative;width:100%;aspect-ratio:390/438;margin-top:2px}
+.hcal-heart{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hcal-grid{position:absolute;left:50%;top:23%;width:70%;transform:translateX(-50%)}
+.hcal-week{display:grid;grid-template-columns:repeat(7,1fr);font-family:var(--en);font-size:12.5px;font-weight:500;
+  letter-spacing:.04em;color:#fff;text-align:center;line-height:1;margin-bottom:8px}
+.hcal-days{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(5,40px);
+  font-family:var(--en);font-size:19px;font-weight:500;line-height:1;color:#fff;text-align:center;
+  font-variant-numeric:tabular-nums}
+.hcal-days > span{display:flex;align-items:center;justify-content:center;position:relative}
+.hcal-days .dim{visibility:hidden}
+.hcal-days .day6 b{position:relative;z-index:1;color:#96434E;font-weight:600;font-size:19px}
+.hcal-days .day6 .hheart{position:absolute;left:50%;top:50%;width:33px;height:31px;transform:translate(-50%,-52%)}
+.hcal-meta{position:absolute;left:26px;right:26px;bottom:30px;display:flex;align-items:baseline;
+  justify-content:space-between;color:#2A241E;white-space:nowrap}
+.hcal-meta .dt{font-family:var(--en);font-size:14.5px;letter-spacing:.08em}
+.hcal-meta .tm{font-size:12.5px;letter-spacing:.02em}
+.dday{margin-top:16px;font-family:var(--en);font-size:34px;line-height:1;letter-spacing:.06em;color:var(--orange)}
 .cd{margin-top:12px;font-size:12px;letter-spacing:.04em;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .cd b{font-weight:500;color:var(--ink)}
-.rsvp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:28px;
+.rsvp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:26px;
   padding:13px 26px;border-radius:100px;background:var(--ink);color:#FCF8F2;
   font-size:12.5px;letter-spacing:.12em;font-weight:500;
   box-shadow:0 12px 20px -16px rgba(60,40,20,.65)}
@@ -140,10 +149,10 @@ a{color:inherit;text-decoration:none}
 .cards::-webkit-scrollbar{display:none}
 .card{flex:0 0 100%;display:flex;justify-content:center;scroll-snap-align:center;padding:0 30px}
 .card .inner{width:100%;background:var(--card);border:1px solid var(--line);
-  box-shadow:0 16px 26px -24px rgba(90,66,40,.5);overflow:hidden}
+  box-shadow:0 14px 26px -22px rgba(0,0,0,.16);overflow:hidden}
 .card .pic{background:#fff;line-height:0}
 .card .pic img{width:100%;height:auto;display:block}
-.card .pic.ill{padding:26px 8px 10px;background:linear-gradient(180deg,#FBF6EC,#F6EFE2)}
+.card .pic.ill{padding:26px 8px 10px;background:linear-gradient(180deg,#FBFBFB,#F4F4F4)}
 .card .pic.ill picture{display:block;width:66%;margin:0 auto}
 .card .pic.ill img{width:100%;margin:0;filter:drop-shadow(0 8px 12px rgba(90,66,40,.12))}
 .card .txt{padding:26px 22px 32px;text-align:center}
@@ -163,7 +172,7 @@ a{color:inherit;text-decoration:none}
 .gallery{padding:70px 0 74px;background:var(--paper-2)}
 .gallery .hd{text-align:center;padding:0 14px 26px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
-.grid button{position:relative;padding:0;line-height:0;overflow:hidden;background:#EAE2D4;border-radius:0;aspect-ratio:1/1}
+.grid button{position:relative;padding:0;line-height:0;overflow:hidden;background:#F2F2F2;border-radius:0;aspect-ratio:1/1}
 .grid img{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 20%;border-radius:0;transition:transform .5s ease}
 .grid button:active img{transform:scale(1.03)}
 .gallery .hint{margin-top:20px;text-align:center;font-size:11px;letter-spacing:.12em;color:var(--ink-3)}
@@ -171,10 +180,10 @@ a{color:inherit;text-decoration:none}
 /* ── 6. location ─────────────────────────────────── */
 .location{padding:70px 30px 70px;background:var(--paper);text-align:center}
 .map{position:relative;margin:26px auto 0;background:var(--card);border:1px solid var(--line);overflow:hidden}
-.map-canvas{width:100%;height:290px;background:#EFE9DC;overflow:hidden}
+.map-canvas{width:100%;height:290px;background:#F2F2F2;overflow:hidden}
 .map-canvas img{max-width:none!important}
 .map-open{position:absolute;right:10px;bottom:10px;z-index:20;font-size:10.5px;letter-spacing:.04em;color:var(--ink-2);
-  background:rgba(252,248,242,.95);padding:7px 11px;border:1px solid var(--line);border-radius:100px;line-height:1.2}
+  background:rgba(255,255,255,.95);padding:7px 11px;border:1px solid var(--line);border-radius:100px;line-height:1.2}
 .map-open:active{background:#fff}
 .map-pin{display:flex;flex-direction:column;align-items:center;pointer-events:none}
 .map-pin span{display:inline-block;padding:7px 12px;background:#221E1A;color:#FCF8F2;font-size:11.5px;font-weight:600;
@@ -203,6 +212,20 @@ a{color:inherit;text-decoration:none}
 .way-sub{font-size:12.5px;color:var(--ink-2);font-weight:500}
 .way-sub b{font-weight:700;color:var(--ink-2)}
 .way-stop + .way-stop{margin-top:10px}
+.way-acc{margin-top:28px;text-align:left}
+.way-toggle{position:relative;display:flex;align-items:center;justify-content:center;width:100%;
+  padding:17px 44px;background:var(--card);border:1px solid var(--line);border-radius:18px;
+  font-size:13.5px;font-weight:500;letter-spacing:.02em;color:#221E1A;
+  box-shadow:0 10px 22px -18px rgba(0,0,0,.18)}
+.way-toggle:active{background:#F7F7F7}
+.way-toggle .chev{position:absolute;right:18px;bottom:14px;width:16px;height:16px;
+  stroke:var(--ink-3);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;
+  transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.way-acc.open .way-toggle .chev{transform:rotate(180deg)}
+.way-panel{max-height:0;overflow:hidden;opacity:0;
+  transition:max-height .5s cubic-bezier(.22,1,.36,1),opacity .4s ease}
+.way-acc.open .way-panel{opacity:1}
+.way-acc .way-list{margin-top:14px;border-top:0}
 
 /* ── 7. album ────────────────────────────────────── */
 .album{padding:70px 30px 72px;background:var(--paper-2);text-align:center}
@@ -212,7 +235,7 @@ a{color:inherit;text-decoration:none}
 .album .shot img{width:100%;height:auto}
 .album .badge{margin:16px auto 0;display:inline-flex;align-items:center;gap:7px;
   font-size:11px;letter-spacing:.1em;color:var(--ink-2);font-weight:500;
-  border:1px solid var(--line);border-radius:100px;padding:7px 14px;background:rgba(255,253,249,.7)}
+  border:1px solid var(--line);border-radius:100px;padding:7px 14px;background:rgba(255,255,255,.82)}
 .album .badge .dot{width:4px;height:4px;border-radius:50%;background:var(--orange)}
 .album .lead{margin-top:20px;font-size:13px;line-height:1.85;color:var(--ink-2);padding:0 4px}
 .btn-main{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:22px;
@@ -239,7 +262,7 @@ a{color:inherit;text-decoration:none}
 .gc-top{display:flex;justify-content:space-between;align-items:center;padding:0 2px 12px}
 .gc-rel{font-size:13px;font-weight:500;color:var(--ink);letter-spacing:.02em}
 .gc-name{font-size:13.5px;font-weight:700;color:#221E1A;letter-spacing:.02em}
-.gc-box{display:flex;align-items:center;gap:10px;padding:11px 12px 11px 14px;background:#F3EEE5;border-radius:10px}
+.gc-box{display:flex;align-items:center;gap:10px;padding:11px 12px 11px 14px;background:var(--field);border-radius:10px}
 .gc-txt{flex:1;min-width:0}
 .gc-bank{display:block;font-size:11.5px;font-weight:500;color:var(--ink-3);line-height:1.4}
 .gc-num{display:block;margin-top:2px;font-size:14px;font-weight:600;color:#221E1A;letter-spacing:.01em;font-variant-numeric:tabular-nums;word-break:break-all}
@@ -247,26 +270,39 @@ a{color:inherit;text-decoration:none}
 .gc-cpy:active{background:rgba(184,112,42,.12)}
 .gc-cpy svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
 
-/* ── 9. guestbook ────────────────────────────────── */
-.guest{padding:70px 26px 72px;background:var(--paper-2)}
-.guest .lead{margin-top:18px;text-align:center;font-size:13px;color:var(--ink-2)}
-.gb-list{margin-top:26px;display:flex;flex-direction:column;gap:14px}
-.bub{position:relative;max-width:86%;padding:13px 16px;border-radius:14px;background:var(--card);
-  border:1px solid var(--line);box-shadow:0 8px 16px -16px rgba(80,54,30,.6)}
-.bub.mine{align-self:flex-end;background:#FBF1E4;border-color:#EFE0CB}
-.bub .n{font-size:11px;letter-spacing:.06em;color:var(--orange);font-weight:600}
-.bub .m{margin-top:4px;font-size:13px;line-height:1.8;color:#221E1A;white-space:pre-wrap;word-break:break-word}
-.bub .t{margin-top:6px;font-size:9.5px;letter-spacing:.06em;color:var(--ink-3)}
-.bub.empty{max-width:100%;align-self:center;text-align:center;background:transparent;border:1px dashed var(--line);
-  box-shadow:none;color:var(--ink-2);font-size:12px}
-.gb-form{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
-.gb-form .row{display:flex;gap:8px}
-.gb-form input,.gb-form textarea{width:100%;font:inherit;font-size:13px;color:var(--ink);
-  background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 12px;resize:none}
-.gb-form input::placeholder,.gb-form textarea::placeholder{color:var(--ink-3)}
-.gb-form textarea{margin-top:8px;height:66px;line-height:1.7}
-.gb-form .send{width:100%;margin-top:10px;padding:12px 0;border-radius:100px;
-  background:var(--ink);color:#FCF8F2;font-size:12.5px;letter-spacing:.12em}
+/* ── 9. guestbook (말풍선 채팅형) ─────────────────── */
+.guest{padding:70px 20px 72px;background:var(--paper-2)}
+.gb-top{margin-top:18px;padding:15px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);
+  text-align:center;font-size:13.5px;font-weight:500;letter-spacing:.01em;color:#221E1A;
+  box-shadow:0 10px 24px -20px rgba(0,0,0,.18)}
+.gb-form{margin-top:14px}
+.gb-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gb-form input,.gb-form textarea{width:100%;font:inherit;font-size:13.5px;color:var(--ink);
+  background:var(--field);border:1px solid var(--line);border-radius:14px;padding:13px 14px;resize:none;outline:none}
+.gb-form input:focus,.gb-form textarea:focus{border-color:#D9A2AA}
+.gb-form input::placeholder,.gb-form textarea::placeholder{color:#8C8377}
+.gb-form textarea{margin-top:8px;height:62px;line-height:1.6;display:block}
+.gb-count{margin-top:6px;text-align:right;font-size:11px;letter-spacing:.02em;color:#8C8377;font-variant-numeric:tabular-nums}
+.gb-send{display:flex;align-items:center;justify-content:center;gap:6px;margin:12px auto 0;
+  padding:12px 28px;border-radius:100px;background:var(--card);border:1px solid var(--line);
+  color:#2A241E;font-size:13px;font-weight:500;letter-spacing:.02em;
+  box-shadow:0 10px 20px -14px rgba(0,0,0,.2)}
+.gb-send:active{background:#F4F4F4}
+.gb-list{margin-top:26px;display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.bub{position:relative;width:82%;padding:19px 20px 18px;border-radius:24px;background:var(--card);
+  border:1px solid var(--line);box-shadow:0 10px 24px -20px rgba(0,0,0,.16);text-align:left}
+.bub:nth-child(odd){align-self:flex-start}
+.bub:nth-child(even){align-self:flex-end}
+.bub .n{font-size:12px;letter-spacing:.03em;color:#7E756B;font-weight:500;padding-right:36px}
+.bub .m{margin-top:8px;font-size:14.5px;line-height:1.7;color:#221E1A;white-space:pre-wrap;word-break:break-word}
+.bub-ic{position:absolute;top:15px;right:15px;width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--line);
+  box-shadow:0 4px 10px -6px rgba(0,0,0,.18);color:#4A4138}
+.bub-ic:active{background:#F4F4F4}
+.bub-ic svg{width:16px;height:16px;display:block}
+.bub.empty{width:auto;max-width:100%;align-self:center;margin:0 auto;text-align:center;background:transparent;
+  border:1px dashed var(--line);border-radius:16px;box-shadow:none;color:var(--ink-2);font-size:12px;padding:16px 20px}
+.gb-hint{margin-top:14px;text-align:center;font-size:10.5px;letter-spacing:.02em;color:#8C8377}
 
 /* ── 10. share ───────────────────────────────────── */
 .share{padding:52px 30px 60px;background:var(--paper);text-align:center}
@@ -278,21 +314,39 @@ a{color:inherit;text-decoration:none}
 .share .copy{margin-top:14px;font-size:12px;font-weight:500;letter-spacing:.08em;color:var(--ink-2);
   border-bottom:1px solid var(--line);padding-bottom:2px}
 
-/* ── 11. ending ──────────────────────────────────── */
-.ending{position:relative;min-height:76vh;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;text-align:center;color:#FCF6EC;overflow:hidden;padding:80px 34px}
+/* ── 11. ending (영화 엔딩 크레딧) ─────────────────── */
+.ending{position:relative;min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:flex-start;text-align:center;color:#FCF6EC;overflow:hidden;padding:88px 30px 54px}
 .ending .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
 .ending::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(28,20,14,.42),rgba(28,20,14,.24) 42%,rgba(28,20,14,.55))}
-.ending .in{position:relative;z-index:1}
-.ending .msg{font-size:13.5px;line-height:2.15;letter-spacing:.01em;color:rgba(252,246,236,.92);word-break:keep-all}
-.ending .line{width:20px;height:1px;background:rgba(252,246,236,.45);margin:28px auto 0}
-.ending .nm{margin-top:24px;font-size:12px;letter-spacing:.24em;text-indent:.24em}
-.ending .dt{margin-top:8px;font-family:var(--en);font-size:11px;letter-spacing:.22em;text-indent:.22em;opacity:.82}
-.ending .vn{margin-top:6px;font-size:11px;letter-spacing:.16em;text-indent:.16em;opacity:.82}
+  background:linear-gradient(180deg,rgba(24,18,12,.5),rgba(24,18,12,.36) 45%,rgba(24,18,12,.62))}
+.ending .in{position:relative;z-index:1;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.ending .msg{font-size:13.5px;line-height:2.15;letter-spacing:.01em;color:rgba(252,246,236,.94);word-break:keep-all}
+.ending .line{width:20px;height:1px;background:rgba(252,246,236,.45);margin:24px auto 0}
+.ending .nm{margin-top:20px;font-size:12px;letter-spacing:.24em;text-indent:.24em}
+.ending .dt{margin-top:8px;font-family:var(--en);font-size:11px;letter-spacing:.22em;text-indent:.22em;opacity:.86}
+.ending .vn{margin-top:6px;font-size:11px;letter-spacing:.16em;text-indent:.16em;opacity:.86}
+.ending .credits{position:relative;z-index:1;width:100%;max-width:340px;height:316px;margin-top:40px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 90%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 90%,transparent 100%)}
+.credit-roll{display:flex;flex-direction:column;animation:creditRoll 17s linear infinite;will-change:transform}
+.credit-set{display:flex;flex-direction:column;align-items:center;padding-bottom:26px}
+.credit-item + .credit-item{margin-top:26px}
+.credit-item .c-k{font-family:var(--en);font-size:11.5px;letter-spacing:.30em;text-indent:.30em;text-transform:uppercase;
+  color:rgba(252,246,236,.74);text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.credit-item .c-v{margin-top:7px;font-size:15px;letter-spacing:.06em;color:#FCF6EC;font-weight:500;
+  text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.credit-end{margin-top:28px;font-family:var(--en);font-style:italic;font-size:17px;letter-spacing:.06em;color:#FFF3E2;
+  text-shadow:0 1px 10px rgba(0,0,0,.5)}
+@keyframes creditRoll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@media (prefers-reduced-motion:reduce){
+  .credit-roll{animation:none;transform:none}
+  .ending .credits{height:auto;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .credit-set[aria-hidden="true"]{display:none}
+}
 
 /* ── footer ──────────────────────────────────────── */
-.page-foot{padding:26px 20px 34px;background:#3B322B;color:rgba(252,246,236,.68);
+.page-foot{padding:26px 20px 34px;background:#FFFFFF;color:#9A938A;border-top:1px solid var(--line);
   text-align:center;font-size:9.5px;letter-spacing:.16em}
 
 /* ── modal 공통 ──────────────────────────────────── */
@@ -314,7 +368,7 @@ a{color:inherit;text-decoration:none}
 .field{margin-bottom:16px}
 .field .lbl{font-size:11.5px;font-weight:500;letter-spacing:.08em;color:var(--ink-2);margin-bottom:8px}
 .field .txt{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;
-  background:var(--card);font:inherit;font-size:13px;color:var(--ink);letter-spacing:.01em;outline:none;
+  background:var(--field);font:inherit;font-size:13px;color:var(--ink);letter-spacing:.01em;outline:none;
   transition:border-color .2s}
 .field .txt::placeholder{color:var(--ink-3)}
 .field .txt:focus{border-color:var(--orange)}
@@ -367,11 +421,13 @@ a{color:inherit;text-decoration:none}
   max-width:80vw;text-align:center;line-height:1.6}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
-/* reveal */
-.rv{opacity:0;transform:translateY(14px);transition:opacity .85s ease,transform .85s ease}
-.rv.on{opacity:1;transform:none}
+/* reveal — 모든 섹션 공통 위로 슬라이드 인 */
+.reveal{opacity:0;transform:translateY(32px);
+  transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1)}
+.reveal.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
-  .rv{opacity:1;transform:none;transition:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  .way-panel,.way-toggle .chev{transition:none}
   .hero .title,.hero .title.play{animation:none}
   .hero .title .tl,.hero .title.play .tl{animation:none;opacity:1;transform:none}
   html{scroll-behavior:auto}
@@ -412,50 +468,65 @@ a{color:inherit;text-decoration:none}
   </section>
 
   <!-- 2. 편지봉투 · 모시는 글 -->
-  <section class="invite" id="invite">
-    <p class="eyebrow rv">Invitation</p>
-    <picture class="env rv">
+  <section class="invite reveal" id="invite">
+    <p class="eyebrow reveal">Invitation</p>
+    <picture class="env reveal">
       <source srcset="assets/new/envelope.webp" type="image/webp">
       <img src="assets/new/envelope.png" alt="고영호 · 김정숙의 아들 고광일, 주범섭 · 조미숙의 딸 주현영">
     </picture>
-    <picture class="letter rv">
+    <picture class="letter reveal">
       <source srcset="assets/new/greeting.webp" type="image/webp">
       <img src="assets/new/greeting.png" alt="서로 마주보며 다져온 사랑을 이제 한 곳을 바라보며 걸어갈 수 있는 큰 사랑으로 키우고자 합니다. 저희 두 사람의 앞날을 축복해 주시면 감사하겠습니다. 사랑을 담아 광일, 현영 드림">
     </picture>
   </section>
 
-  <!-- 3. D-day 달력 -->
+  <!-- 3. 하트 달력 (Save the Date) -->
   <section class="savedate" id="date">
-    <p class="eyebrow rv">Save the Date</p>
-    <p class="yr rv">2027</p>
-    <table class="cal rv" aria-label="2027년 3월 달력">
-      <thead>
-        <tr><th class="sun">일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th class="sat">토</th></tr>
-      </thead>
-      <tbody>
-        <tr><td class="dim"></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td>
-          <td class="day6"><img class="stamp" src="assets/new/heart-stamp.png" alt=""><span>6</span></td></tr>
-        <tr><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr>
-        <tr><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td></tr>
-        <tr><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td></tr>
-        <tr><td>28</td><td>29</td><td>30</td><td>31</td><td class="dim"></td><td class="dim"></td><td class="dim"></td></tr>
-      </tbody>
-    </table>
-    <p class="dline rv"><b>2027년 3월 6일 토요일</b> 낮 12시</p>
-    <p class="dday rv" id="ddayMain">D-78</p>
-    <p class="cd rv" id="cd"><b>0</b>일 <b>0</b>시간 <b>0</b>분 <b>0</b>초 남음</p>
-    <button class="rsvp-btn rv" id="rsvpOpen" type="button">
+    <p class="eyebrow reveal">Save the Date</p>
+    <div class="hcal reveal">
+      <div class="hcal-top">
+        <svg class="hcal-clock" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M9.5 14.5l4.5-6M38.5 14.5l-4.5-6" fill="none" stroke="#4A4038" stroke-width="2" stroke-linecap="round"/>
+          <path d="M9.5 40.5l3-4M38.5 40.5l-3-4" fill="none" stroke="#4A4038" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="24" cy="26" r="15.5" fill="#FFFFFF" stroke="#4A4038" stroke-width="1.6"/>
+          <circle cx="24" cy="26" r="12" fill="none" stroke="#4A4038" stroke-width=".9" opacity=".5"/>
+          <path d="M24 18.5v8l5 3" fill="none" stroke="#4A4038" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="24" cy="26" r="1.6" fill="#4A4038"/>
+        </svg>
+        <p class="hmon">March</p>
+      </div>
+      <div class="hcal-body">
+        <svg class="hcal-heart" viewBox="0 0 390 438" aria-hidden="true" preserveAspectRatio="none">
+          <path d="M195 434 C 95 348, 8 256, 8 145 C 8 68, 72 8, 140 8 C 170 8, 190 28, 195 60 C 200 28, 220 8, 250 8 C 318 8, 382 68, 382 145 C 382 256, 295 348, 195 434 Z" fill="#F5C2CB"/>
+        </svg>
+        <div class="hcal-grid" aria-label="2027년 3월 달력">
+          <div class="hcal-week" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+          <div class="hcal-days">
+            <span class="dim"></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+            <span class="day6"><svg class="hheart" viewBox="0 0 32 30" aria-hidden="true"><path d="M16 28 C 7 21.5, 1.5 15.5, 1.5 9.5 C 1.5 4.5, 5.5 1.5, 9.5 1.5 C 12.2 1.5, 14.8 3, 16 5.6 C 17.2 3, 19.8 1.5, 22.5 1.5 C 26.5 1.5, 30.5 4.5, 30.5 9.5 C 30.5 15.5, 25 21.5, 16 28 Z" fill="#FFFFFF"/></svg><b>6</b></span>
+            <span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span>
+            <span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span>
+            <span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span>
+            <span>28</span><span>29</span><span>30</span><span>31</span><span class="dim"></span><span class="dim"></span><span class="dim"></span>
+          </div>
+        </div>
+        <div class="hcal-meta"><span class="dt">2027. 03. 06.</span><span class="tm">토요일 낮 12시</span></div>
+      </div>
+    </div>
+    <p class="dday reveal" id="ddayMain">D-78</p>
+    <p class="cd reveal" id="cd"><b>0</b>일 <b>0</b>시간 <b>0</b>분 <b>0</b>초 남음</p>
+    <button class="rsvp-btn reveal" id="rsvpOpen" type="button">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
       참석 의사 전달하기
     </button>
   </section>
 
   <!-- 4. INFORMATION -->
-  <section class="infosec" id="info">
+  <section class="infosec reveal" id="info">
     <div class="sec-h">
-      <p class="eyebrow rv">Information</p>
+      <p class="eyebrow reveal">Information</p>
     </div>
-    <div class="cards" id="cards">
+    <div class="cards reveal" id="cards">
       <article class="card">
         <div class="inner">
           <div class="pic">
@@ -487,7 +558,7 @@ a{color:inherit;text-decoration:none}
         </div>
       </article>
     </div>
-    <div class="cardnav">
+    <div class="cardnav reveal">
       <button id="cPrev" aria-label="이전 안내"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
       <span class="cnt" id="cCnt">1 / 2</span>
       <button id="cNext" aria-label="다음 안내"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
@@ -495,34 +566,40 @@ a{color:inherit;text-decoration:none}
   </section>
 
   <!-- 5. 갤러리 -->
-  <section class="gallery" id="gallery">
+  <section class="gallery reveal" id="gallery">
     <div class="hd">
-      <p class="eyebrow rv">Gallery</p>
+      <p class="eyebrow reveal">Gallery</p>
     </div>
-    <div class="grid" id="grid"></div>
-    <p class="hint">사진을 누르면 크게 볼 수 있습니다</p>
+    <div class="grid reveal" id="grid"></div>
+    <p class="hint reveal">사진을 누르면 크게 볼 수 있습니다</p>
   </section>
 
   <!-- 6. 오시는 길 -->
-  <section class="location" id="location">
-    <p class="eyebrow rv">Location</p>
-    <figure class="map rv" aria-label="부천 세이브존 라비에벨 위치 지도">
+  <section class="location reveal" id="location">
+    <p class="eyebrow reveal">Location</p>
+    <figure class="map reveal" aria-label="부천 세이브존 라비에벨 위치 지도">
       <div id="venueMap" class="map-canvas" role="application" aria-label="부천 세이브존 라비에벨 인터랙티브 지도. 손가락으로 드래그하고 확대·축소할 수 있습니다."></div>
       <a class="map-open" href="https://map.naver.com/p/search/%EB%B6%80%EC%B2%9C%20%EC%84%B8%EC%9D%B4%EB%B8%8C%EC%A1%B4%20%EB%9D%BC%EB%B9%84%EC%97%90%EB%B2%A8" target="_blank" rel="noopener">네이버 지도에서 크게 보기</a>
     </figure>
-    <nav class="mapnav rv" aria-label="지도 앱으로 열기">
+    <nav class="mapnav reveal" aria-label="지도 앱으로 열기">
       <a href="https://map.kakao.com/link/map/%EB%9D%BC%EB%B9%84%EC%97%90%EB%B2%A8%EC%9B%A8%EB%94%A9,37.5063836,126.7542016" target="_blank" rel="noopener">카카오맵</a>
       <a href="https://map.naver.com/p/search/%EB%B6%80%EC%B2%9C%20%EC%84%B8%EC%9D%B4%EB%B8%8C%EC%A1%B4%20%EB%9D%BC%EB%B9%84%EC%97%90%EB%B2%A8" target="_blank" rel="noopener">네이버지도</a>
       <a id="tmapLink" href="tmap://search?name=%EB%9D%BC%EB%B9%84%EC%97%90%EB%B2%A8%EC%9B%A8%EB%94%A9" target="_blank" rel="noopener">티맵</a>
     </nav>
-    <div class="addr rv">
+    <div class="addr reveal">
       <b>부천 세이브존 라비에벨</b>
       <p>경기도 부천시 원미구 길주로 105</p>
       <p class="sub">세이브존 9층 · 오페라홀</p>
       <button class="copy-addr" id="copyAddr">주소 복사</button>
     </div>
-    <ul class="way-list rv">
-      <li class="way-item">
+    <div class="way-acc reveal" id="wayAcc">
+      <button class="way-toggle" id="wayToggle" type="button" aria-expanded="false" aria-controls="wayPanel">
+        <span>🧭 교통정보 펼쳐보기</span>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+      </button>
+      <div class="way-panel" id="wayPanel">
+        <ul class="way-list">
+          <li class="way-item">
         <p class="way-h">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V9.5L7.2 5h9.6L19 9.5V16"/><path d="M4 16h16v3H4z"/><circle cx="7.5" cy="16" r="1.2"/><circle cx="16.5" cy="16" r="1.2"/><path d="M7 10h10"/></svg>
           자차
@@ -575,23 +652,25 @@ a{color:inherit;text-decoration:none}
           <p>주차 등록 : 9층 라비에벨 안내데스크 · 주차요원 안내</p>
         </div>
       </li>
-    </ul>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <!-- 7. 하객 앨범 -->
-  <section class="album" id="album">
-    <p class="eyebrow rv">Our Wedding Day Album</p>
-    <img class="icon rv" src="assets/new/polaroid-icon.png" alt="">
-    <figure class="shot rv">
+  <section class="album reveal" id="album">
+    <p class="eyebrow reveal">Our Wedding Day Album</p>
+    <img class="icon reveal" src="assets/new/polaroid-icon.png" alt="">
+    <figure class="shot reveal">
       <img src="assets/new/album-main.jpg" alt="두 사람의 웨딩 사진" loading="lazy">
     </figure>
-    <div class="badge rv"><span class="dot"></span><span id="albumBadge">D-78 · 예식 당일 조회 및 업로드 가능</span></div>
-    <p class="lead rv">예식 당일, 하객 여러분이 담아주신 순간들을 이곳에 모읍니다.<br>사진과 영상을 올려 주시면 두 사람의 앨범이 완성됩니다.</p>
-    <button class="btn-main rv" id="uploadBtn">
+    <div class="badge reveal"><span class="dot"></span><span id="albumBadge">D-78 · 예식 당일 조회 및 업로드 가능</span></div>
+    <p class="lead reveal">예식 당일, 하객 여러분이 담아주신 순간들을 이곳에 모읍니다.<br>사진과 영상을 올려 주시면 두 사람의 앨범이 완성됩니다.</p>
+    <button class="btn-main reveal" id="uploadBtn">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M8 9l4-4 4 4M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16"/></svg>
       사진 및 동영상 업로드하기
     </button>
-    <button class="link-more" id="momentsOpen">이런 순간을 담아주세요
+    <button class="link-more reveal" id="momentsOpen">이런 순간을 담아주세요
       <svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg>
     </button>
   </section>
@@ -640,42 +719,61 @@ a{color:inherit;text-decoration:none}
   </section>
   -->
 
-  <!-- 9. 방명록 -->
-  <section class="guest" id="guest">
-    <p class="eyebrow rv">Guest Book</p>
-    <p class="lead rv">축하의 마음을 한 줄 남겨주세요.</p>
-    <div class="gb-list" id="gbList"></div>
-    <form class="gb-form" id="gbForm">
-      <div class="row">
+  <!-- 9. 방명록 (말풍선 채팅형) -->
+  <section class="guest reveal" id="guest">
+    <p class="eyebrow reveal">Guest Book</p>
+    <p class="gb-top reveal">신랑신부에게 축하메시지를 남겨주세요 ♡</p>
+    <form class="gb-form reveal" id="gbForm">
+      <div class="gb-row">
         <input type="text" id="gbName" maxlength="12" placeholder="이름" autocomplete="name">
+        <input type="password" id="gbPw" maxlength="8" placeholder="비밀번호" inputmode="numeric" autocomplete="off">
       </div>
-      <textarea id="gbMsg" maxlength="120" placeholder="축하의 마음을 남겨주세요"></textarea>
-      <button class="send" type="submit">마음 남기기</button>
+      <textarea id="gbMsg" maxlength="40" placeholder="Message... (40자 이내)"></textarea>
+      <p class="gb-count" id="gbCount">남은 글자 40</p>
+      <button class="gb-send" type="submit">💬 메시지 등록</button>
     </form>
+    <div class="gb-list reveal" id="gbList"></div>
+    <p class="gb-hint reveal">말풍선 아이콘을 누르면 비밀번호로 내 글을 삭제할 수 있어요</p>
   </section>
 
   <!-- 10. 공유 -->
-  <section class="share">
-    <button class="kakao" id="kakaoBtn">
+  <section class="share reveal">
+    <button class="kakao reveal" id="kakaoBtn">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.2 4.7 6.6-.2.7-.7 2.6-.8 3 0 .1.1.2.2.1.3-.1 2.7-1.8 3.4-2.3.8.1 1.6.2 2.5.2 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>
       카카오톡으로 청첩장 공유하기
     </button>
-    <button class="copy" id="copyLink">링크 복사</button>
+    <button class="copy reveal" id="copyLink">링크 복사</button>
   </section>
 
-  <!-- 11. 엔딩 -->
-  <section class="ending" id="ending">
+  <!-- 11. 엔딩 (크레딧 롤) -->
+  <section class="ending reveal" id="ending">
     <img class="bg" src="assets/web/photos/p04.jpg" alt="" loading="lazy">
-    <div class="in">
+    <div class="in reveal">
       <p class="msg">봄이 시작되는 날, 저희의 새로운 출발에<br>함께해 주시면 감사하겠습니다.</p>
       <span class="line"></span>
       <p class="nm">고광일 · 주현영</p>
       <p class="dt">2027. 03. 06 SAT · 12:00 PM</p>
       <p class="vn">부천 세이브존 라비에벨</p>
     </div>
+    <div class="credits reveal" aria-label="엔딩 크레딧">
+      <div class="credit-roll">
+        <div class="credit-set">
+          <div class="credit-item"><p class="c-k">Produced by</p><p class="c-v">love</p></div>
+          <div class="credit-item"><p class="c-k">Directed by</p><p class="c-v">고광일, 주현영</p></div>
+          <div class="credit-item"><p class="c-k">Special Thanks to</p><p class="c-v">축하를 보내주신 모든 분들</p></div>
+          <p class="credit-end">Forever with Love &amp; Happiness</p>
+        </div>
+        <div class="credit-set" aria-hidden="true">
+          <div class="credit-item"><p class="c-k">Produced by</p><p class="c-v">love</p></div>
+          <div class="credit-item"><p class="c-k">Directed by</p><p class="c-v">고광일, 주현영</p></div>
+          <div class="credit-item"><p class="c-k">Special Thanks to</p><p class="c-v">축하를 보내주신 모든 분들</p></div>
+          <p class="credit-end">Forever with Love &amp; Happiness</p>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <p class="page-foot">GWANGIL &amp; HYUNYOUNG · 2027. 03. 06</p>
+  <p class="page-foot">KWANGIL &amp; HYUNYOUNG · 2027. 03. 06</p>
 </div>
 
 <!-- 참석 의사 체크 -->
@@ -1078,8 +1176,9 @@ a{color:inherit;text-decoration:none}
   $('#rsvpOpen').addEventListener('click',function(){ openSheet('#rsvpWrap') });
   playHeroTitle();  // 참석 의사 팝업 자동 오픈 제거 — 대문 타이틀은 진입 즉시 등장
 
-  /* ── 방명록 ───────────────────────────────────── */
-  var GB='guestbook_v1';
+  /* ── 방명록 (말풍선 채팅형) ─────────────────────── */
+  var GB='guestbook_v1', GB_MAX=40;
+  var BUB_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14A2.5 2.5 0 0 1 21.5 7v6.5A2.5 2.5 0 0 1 19 16h-6.5L8 20v-4H5a2.5 2.5 0 0 1-2.5-2.5V7A2.5 2.5 0 0 1 5 4.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="8" cy="10.2" r="1" fill="currentColor"/><circle cx="12" cy="10.2" r="1" fill="currentColor"/><circle cx="16" cy="10.2" r="1" fill="currentColor"/></svg>';
   function loadGB(){ try{ return JSON.parse(localStorage.getItem(GB)||'[]') }catch(e){ return [] } }
   function saveGB(l){ try{ localStorage.setItem(GB,JSON.stringify(l)) }catch(e){} }
   function renderGB(){
@@ -1091,29 +1190,53 @@ a{color:inherit;text-decoration:none}
       e.textContent='아직 남겨진 마음이 없습니다. 첫 번째 축하를 남겨 주세요.';
       box.appendChild(e); return;
     }
-    list.slice().reverse().forEach(function(it){
-      var d=document.createElement('div');
-      d.className='bub';
-      var n=document.createElement('p'); n.className='n'; n.textContent=it.n;
-      var m=document.createElement('p'); m.className='m'; m.textContent=it.m;
-      var t=document.createElement('p'); t.className='t'; t.textContent=it.t;
-      d.appendChild(n); d.appendChild(m); d.appendChild(t);
-      box.appendChild(d);
-    });
+    for(var i=list.length-1;i>=0;i--){
+      (function(it,idx){
+        var d=document.createElement('div');
+        d.className='bub';
+        var n=document.createElement('p'); n.className='n'; n.textContent=it.n;
+        var m=document.createElement('p'); m.className='m'; m.textContent=it.m;
+        var ic=document.createElement('button');
+        ic.type='button'; ic.className='bub-ic';
+        ic.setAttribute('aria-label',it.n+'님 메시지 삭제');
+        ic.title='비밀번호로 삭제';
+        ic.innerHTML=BUB_IC;
+        ic.addEventListener('click',function(){ deleteGB(idx) });
+        d.appendChild(n); d.appendChild(m); d.appendChild(ic);
+        box.appendChild(d);
+      })(list[i],i);
+    }
   }
+  function deleteGB(idx){
+    var list=loadGB(), it=list[idx]; if(!it) return;
+    if(!it.pw){ toastMsg('비밀번호가 없는 예전 메시지는 삭제할 수 없어요'); return; }
+    var pw=window.prompt('메시지를 삭제하려면 비밀번호를 입력해 주세요');
+    if(pw===null) return;
+    if(String(pw)!==String(it.pw)){ toastMsg('비밀번호가 일치하지 않습니다'); return; }
+    list.splice(idx,1); saveGB(list); renderGB();
+    toastMsg('메시지를 삭제했습니다');
+  }
+  var gbMsgEl=$('#gbMsg'), gbCountEl=$('#gbCount');
+  function syncGBCount(){
+    var left=GB_MAX-(gbMsgEl.value||'').length;
+    gbCountEl.textContent='남은 글자 '+Math.max(0,left);
+  }
+  gbMsgEl.addEventListener('input',syncGBCount);
   $('#gbForm').addEventListener('submit',function(e){
     e.preventDefault();
-    var n=$('#gbName').value.trim(), m=$('#gbMsg').value.trim();
+    var n=$('#gbName').value.trim(), pw=$('#gbPw').value.trim(), m=$('#gbMsg').value.trim();
     if(!n){ toastMsg('이름을 적어 주세요'); $('#gbName').focus(); return; }
-    if(!m){ toastMsg('축하의 마음을 적어 주세요'); $('#gbMsg').focus(); return; }
+    if(!pw){ toastMsg('비밀번호를 적어 주세요'); $('#gbPw').focus(); return; }
+    if(!m){ toastMsg('축하의 메시지를 적어 주세요'); $('#gbMsg').focus(); return; }
+    if(m.length>GB_MAX) m=m.slice(0,GB_MAX);
     var d=new Date();
     var list=loadGB();
-    list.push({n:n,m:m,t:(d.getMonth()+1)+'.'+d.getDate()+' '+pad(d.getHours())+':'+pad(d.getMinutes())});
+    list.push({n:n,pw:pw,m:m,t:(d.getMonth()+1)+'.'+d.getDate()+' '+pad(d.getHours())+':'+pad(d.getMinutes())});
     saveGB(list); renderGB();
-    $('#gbName').value=''; $('#gbMsg').value='';
-    toastMsg('마음을 남겨주셔서 감사합니다');
+    $('#gbName').value=''; $('#gbPw').value=''; $('#gbMsg').value=''; syncGBCount();
+    toastMsg('메시지를 등록했습니다. 감사합니다!');
   });
-  renderGB();
+  syncGBCount(); renderGB();
 
   /* ── 공유 ─────────────────────────────────────── */
   var SITE=(function(){
@@ -1161,14 +1284,38 @@ a{color:inherit;text-decoration:none}
       .catch(function(){ toastMsg('주소를 복사하지 못했습니다') });
   });
 
+  /* ── 교통정보 아코디언 ─────────────────────────── */
+  var wayAcc=$('#wayAcc'), wayToggle=$('#wayToggle'), wayPanel=$('#wayPanel');
+  if(wayAcc&&wayToggle&&wayPanel){
+    wayToggle.addEventListener('click',function(){
+      var open=!wayAcc.classList.contains('open');
+      wayAcc.classList.toggle('open',open);
+      wayToggle.setAttribute('aria-expanded',open?'true':'false');
+      if(open){
+        wayPanel.style.maxHeight=wayPanel.scrollHeight+'px';
+      }else{
+        wayPanel.style.maxHeight=wayPanel.scrollHeight+'px';
+        window.requestAnimationFrame(function(){
+          window.requestAnimationFrame(function(){ wayPanel.style.maxHeight='0px' });
+        });
+      }
+    });
+    wayPanel.addEventListener('transitionend',function(e){
+      if(e.propertyName==='max-height'&&wayAcc.classList.contains('open')) wayPanel.style.maxHeight='none';
+    });
+    window.addEventListener('resize',function(){
+      if(wayAcc.classList.contains('open')) wayPanel.style.maxHeight='none';
+    });
+  }
+
   /* ── reveal ───────────────────────────────────── */
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){
       es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target) } });
-    },{rootMargin:'0px 0px -6% 0px',threshold:.06});
-    $$('.rv').forEach(function(el){ io.observe(el) });
+    },{rootMargin:'0px 0px -8% 0px',threshold:.01});
+    $$('.reveal').forEach(function(el){ io.observe(el) });
   }else{
-    $$('.rv').forEach(function(el){ el.classList.add('on') });
+    $$('.reveal').forEach(function(el){ el.classList.add('on') });
   }
 
   /* ── BGM : Antifreeze (mp3) ───────────────────── */
