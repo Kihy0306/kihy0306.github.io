@@ -1326,27 +1326,50 @@ a{color:inherit;text-decoration:none}
     bgmBtn.setAttribute('aria-pressed', on?'true':'false');
     bgmBtn.setAttribute('aria-label', on?'배경음악 정지':'배경음악 재생');
   }
-  function bgmPlay(){
-    if(!bgmEl.paused){ bgmUI(true); return; }
+  function bgmPlay(cb){
+    if(!bgmEl.paused){ bgmUI(true); if(cb) cb(true); return; }
     var p;
-    try{ p=bgmEl.play(); }catch(err){ bgmUI(false); return; }
+    try{ p=bgmEl.play(); }catch(err){ bgmUI(false); if(cb) cb(false); return; }
     if(p && p.then){
-      p.then(function(){ bgmUI(true); })
-       .catch(function(){ bgmUI(false); });
+      p.then(function(){ bgmUI(true); if(cb) cb(true); })
+       .catch(function(){ bgmUI(false); if(cb) cb(false); });
     }else{
-      bgmUI(!bgmEl.paused);
+      bgmUI(!bgmEl.paused); if(cb) cb(!bgmEl.paused);
     }
   }
   bgmEl.addEventListener('play', function(){ bgmUI(true); });
   bgmEl.addEventListener('pause', function(){ bgmUI(false); });
-  // 화면 아무 곳이나 터치해도 재생되지 않음 — 오직 BGM 버튼으로만 재생/일시정지(음소거) 토글
+
+  // 사용자가 #bgmBtn으로 직접 정지한 경우 첫 상호작용 자동재생을 다시 켜지 않음
+  var bgmUserOff=false, bgmArmed=false;
+  var bgmEvts=['touchstart','pointerdown','click','scroll','wheel'];
+  function bgmDisarm(){
+    if(!bgmArmed) return;
+    bgmArmed=false;
+    bgmEvts.forEach(function(t){ window.removeEventListener(t, bgmFirstAct, true); });
+  }
+  function bgmFirstAct(e){
+    if(e && e.target && e.target.closest && e.target.closest('#bgmBtn')) return;
+    bgmDisarm();
+    if(bgmUserOff) return;
+    if(bgmEl.paused) bgmPlay();
+  }
+  function bgmArm(){
+    if(bgmArmed) return;
+    bgmArmed=true;
+    bgmEvts.forEach(function(t){ window.addEventListener(t, bgmFirstAct, true); });
+  }
+
+  // BGM 버튼: 재생/일시정지(음소거) 토글 전용
   bgmBtn.addEventListener('click', function(e){
     e.stopPropagation();
-    if(bgmEl.paused){ bgmPlay(); }
-    else { bgmEl.pause(); bgmUI(false); }
+    bgmDisarm();
+    if(bgmEl.paused){ bgmUserOff=false; bgmPlay(); }
+    else { bgmUserOff=true; bgmEl.pause(); bgmUI(false); }
   });
-  // 페이지 진입 시 자동 재생 1회 시도(허용 환경에서만 재생, 차단되면 조용히 ▶ 상태 유지)
-  bgmPlay();
+  // 페이지 진입 시 자동 재생 1회 시도 — 차단되면(iOS/인앱) 첫 터치·클릭·스크롤에서 1회 자동 재생
+  bgmArm();
+  bgmPlay(function(ok){ if(ok) bgmDisarm(); });
 })();
 </script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js" crossorigin="anonymous"></script>
