@@ -112,11 +112,10 @@ a{color:inherit;text-decoration:none}
 /* ── 3. 하트 달력 (Save the Date) ─────────────────── */
 .savedate{padding:66px 0 74px;text-align:center;background:var(--paper-2);overflow:hidden}
 .savedate .eyebrow{padding:0 30px}
-.hcal{position:relative;margin-top:4px}
+.hcal{position:relative;margin-top:14px}
 .hcal-top{padding:0 30px}
-.hcal-clock{width:44px;height:44px;margin:0 auto;display:block}
-.hmon{font-family:var(--sc);font-size:66px;line-height:.95;color:#EBAEB9;margin-top:2px;letter-spacing:.01em}
-.hcal-body{position:relative;width:100%;aspect-ratio:942/1100;margin-top:2px}
+.hmon{font-family:var(--sc);font-size:66px;line-height:.95;color:#EBAEB9;margin-top:0;letter-spacing:.01em}
+.hcal-body{position:relative;width:100%;aspect-ratio:942/1100;margin-top:18px}
 .hcal-heart{position:absolute;left:50%;top:0;width:128%;max-width:none;height:100%;display:block;transform:translateX(-50%)}
 .hcal-grid{position:absolute;left:50%;top:19.2%;width:82%;transform:translateX(-50%)}
 .hcal-week{display:grid;grid-template-columns:repeat(7,1fr);font-family:var(--en);font-size:12.5px;font-weight:500;
@@ -496,14 +495,6 @@ a{color:inherit;text-decoration:none}
     <p class="eyebrow reveal">Save the Date</p>
     <div class="hcal reveal">
       <div class="hcal-top">
-        <svg class="hcal-clock" viewBox="0 0 48 48" aria-hidden="true">
-          <path d="M9.5 14.5l4.5-6M38.5 14.5l-4.5-6" fill="none" stroke="#4A4038" stroke-width="2" stroke-linecap="round"/>
-          <path d="M9.5 40.5l3-4M38.5 40.5l-3-4" fill="none" stroke="#4A4038" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="24" cy="26" r="15.5" fill="#FFFFFF" stroke="#4A4038" stroke-width="1.6"/>
-          <circle cx="24" cy="26" r="12" fill="none" stroke="#4A4038" stroke-width=".9" opacity=".5"/>
-          <path d="M24 18.5v8l5 3" fill="none" stroke="#4A4038" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="24" cy="26" r="1.6" fill="#4A4038"/>
-        </svg>
         <p class="hmon">March</p>
       </div>
       <div class="hcal-body">
