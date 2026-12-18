@@ -116,12 +116,12 @@ a{color:inherit;text-decoration:none}
 .hcal-top{padding:0 30px}
 .hcal-clock{width:44px;height:44px;margin:0 auto;display:block}
 .hmon{font-family:var(--sc);font-size:66px;line-height:.95;color:#EBAEB9;margin-top:2px;letter-spacing:.01em}
-.hcal-body{position:relative;width:100%;aspect-ratio:390/534;margin-top:2px}
-.hcal-heart{position:absolute;left:50%;top:0;width:122%;max-width:none;height:100%;display:block;transform:translateX(-50%)}
-.hcal-grid{position:absolute;left:50%;top:18.3%;width:72%;transform:translateX(-50%)}
+.hcal-body{position:relative;width:100%;aspect-ratio:942/1100;margin-top:2px}
+.hcal-heart{position:absolute;left:50%;top:0;width:128%;max-width:none;height:100%;display:block;transform:translateX(-50%)}
+.hcal-grid{position:absolute;left:50%;top:19.2%;width:82%;transform:translateX(-50%)}
 .hcal-week{display:grid;grid-template-columns:repeat(7,1fr);font-family:var(--en);font-size:12.5px;font-weight:500;
-  letter-spacing:.04em;color:#fff;text-align:center;line-height:1;margin-bottom:8px}
-.hcal-days{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(5,40px);
+  letter-spacing:.04em;color:#fff;text-align:center;line-height:1;margin-bottom:26px}
+.hcal-days{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(5,35.5px);
   font-family:var(--en);font-size:19px;font-weight:500;line-height:1;color:#fff;text-align:center;
   font-variant-numeric:tabular-nums}
 .hcal-days > span{display:flex;align-items:center;justify-content:center;position:relative}
@@ -316,28 +316,28 @@ a{color:inherit;text-decoration:none}
 
 /* ── 11. ending (영화 엔딩 크레딧) ─────────────────── */
 .ending{position:relative;min-height:100vh;display:flex;flex-direction:column;
-  align-items:center;justify-content:flex-start;text-align:center;color:#FCF6EC;overflow:hidden;padding:88px 30px 54px}
+  align-items:center;justify-content:flex-start;text-align:center;color:#FCF6EC;overflow:hidden;padding:88px 30px 30px}
 .ending .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
 .ending::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(24,18,12,.5),rgba(24,18,12,.36) 45%,rgba(24,18,12,.62))}
-.ending .in{position:relative;z-index:1;text-shadow:0 1px 10px rgba(0,0,0,.5)}
-.ending .msg{font-size:13.5px;line-height:2.15;letter-spacing:.01em;color:rgba(252,246,236,.94);word-break:keep-all}
+  background:linear-gradient(180deg,rgba(16,14,11,.5) 0%,rgba(16,14,11,.42) 32%,rgba(24,18,12,.34) 46%,rgba(24,18,12,.62) 100%)}
+.ending .in{position:relative;z-index:1;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.ending .msg{font-size:13.5px;line-height:2.15;letter-spacing:.01em;color:rgba(252,246,236,.97);font-weight:600;word-break:keep-all}
 .ending .line{width:20px;height:1px;background:rgba(252,246,236,.45);margin:24px auto 0}
-.ending .nm{margin-top:20px;font-size:12px;letter-spacing:.24em;text-indent:.24em}
-.ending .dt{margin-top:8px;font-family:var(--en);font-size:11px;letter-spacing:.22em;text-indent:.22em;opacity:.86}
-.ending .vn{margin-top:6px;font-size:11px;letter-spacing:.16em;text-indent:.16em;opacity:.86}
-.ending .credits{position:relative;z-index:1;width:100%;max-width:340px;height:316px;margin-top:40px;overflow:hidden;
+.ending .nm{margin-top:20px;font-size:12px;letter-spacing:.24em;text-indent:.24em;font-weight:600}
+.ending .dt{margin-top:8px;font-family:var(--en);font-size:11px;letter-spacing:.22em;text-indent:.22em;opacity:.9;font-weight:600}
+.ending .vn{margin-top:6px;font-size:11px;letter-spacing:.16em;text-indent:.16em;opacity:.9;font-weight:600}
+.ending .credits{position:relative;z-index:1;width:100%;max-width:340px;height:188px;margin-top:auto;overflow:hidden;
   -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 90%,transparent 100%);
   mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 90%,transparent 100%)}
-.credit-roll{display:flex;flex-direction:column;animation:creditRoll 17s linear infinite;will-change:transform}
-.credit-set{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:0 16px 26px 30px}
+.credit-roll{display:flex;flex-direction:column;animation:creditRoll 13s linear infinite;will-change:transform}
+.credit-set{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:0 16px 16px 30px;line-height:1.3}
 .credit-item{text-align:left}
-.credit-item + .credit-item{margin-top:26px}
-.credit-item .c-k{font-family:var(--en);font-size:11.5px;letter-spacing:.30em;text-transform:uppercase;
-  color:rgba(252,246,236,.74);text-shadow:0 1px 8px rgba(0,0,0,.5)}
-.credit-item .c-v{margin-top:7px;font-size:15px;letter-spacing:.06em;color:#FCF6EC;font-weight:400;
+.credit-item + .credit-item{margin-top:12px}
+.credit-item .c-k{font-family:var(--en);font-size:10.5px;line-height:1.3;letter-spacing:.26em;text-transform:uppercase;
+  color:rgba(252,246,236,.76);text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.credit-item .c-v{margin-top:3px;font-size:13.5px;line-height:1.35;letter-spacing:.05em;color:#FCF6EC;font-weight:400;
   text-shadow:0 1px 10px rgba(0,0,0,.5)}
-.credit-end{margin-top:28px;font-family:var(--en);font-style:italic;font-size:17px;letter-spacing:.06em;color:#FFF3E2;
+.credit-end{margin-top:14px;font-family:var(--en);font-style:italic;font-size:14.5px;line-height:1.3;letter-spacing:.05em;color:#FFF3E2;
   text-shadow:0 1px 10px rgba(0,0,0,.5)}
 @keyframes creditRoll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
 @media (prefers-reduced-motion:reduce){
@@ -497,8 +497,8 @@ a{color:inherit;text-decoration:none}
         <p class="hmon">March</p>
       </div>
       <div class="hcal-body">
-        <svg class="hcal-heart" viewBox="0 0 390 438" aria-hidden="true" preserveAspectRatio="none">
-          <path d="M195 434 C 95 348, 8 256, 8 145 C 8 68, 72 8, 140 8 C 170 8, 190 28, 195 60 C 200 28, 220 8, 250 8 C 318 8, 382 68, 382 145 C 382 256, 295 348, 195 434 Z" fill="#F5C2CB"/>
+        <svg class="hcal-heart" viewBox="0 0 500 456" aria-hidden="true" preserveAspectRatio="none">
+          <path d="M0.5 262.5 C 0.5 172.5, 30.7 13.0, 54.69 7.04 C 70.8 3.01, 77.0 0.41, 104.4 0.41 C 169.5 0.41, 200.3 31.7, 250 69 C 299.7 31.7, 330.5 0.41, 395.6 0.41 C 423.0 0.41, 429.2 3.01, 445.31 7.04 C 469.3 13.0, 499.5 172.5, 499.5 262.5 L 250 455 Z" fill="#F5C2CB"/>
         </svg>
         <div class="hcal-grid" aria-label="2027년 3월 달력">
           <div class="hcal-week" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
