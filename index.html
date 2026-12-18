@@ -68,16 +68,19 @@ a{color:inherit;text-decoration:none}
   background:linear-gradient(180deg,rgba(252,248,242,.55) 0%,rgba(252,248,242,.22) 52%,rgba(252,248,242,0) 100%)}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;z-index:1;
   background:linear-gradient(0deg,rgba(26,17,10,.52) 0%,rgba(26,17,10,.22) 44%,rgba(26,17,10,0) 88%)}
-.hero .title{position:absolute;left:50%;right:auto;top:42px;width:70%;max-width:280px;z-index:2;
-  transform-origin:50% 0;transform:translateX(-50%);opacity:0;
+.hero .title{position:absolute;left:62%;right:auto;top:26px;width:66%;max-width:268px;z-index:2;
+  aspect-ratio:1000/981;transform:translateX(-50%);
   filter:drop-shadow(0 4px 14px rgba(122,80,36,.28))}
-.hero .title.play{animation:heroTitle 1.9s cubic-bezier(.22,.61,.36,1) forwards}
-.hero .title img{width:100%;display:block}
-@keyframes heroTitle{
-  0%{opacity:0;transform:translate(-50%,14px) scale(.9)}
-  55%{opacity:1}
-  100%{opacity:1;transform:translate(-50%,0) scale(1)}
-}
+.hero .title .tl{position:absolute;display:block;opacity:0;will-change:transform,opacity}
+.hero .title .tl img{width:100%;display:block}
+.hero .title .tl-our{left:32.6%;top:4.587%;width:35.6%}
+.hero .title .tl-wedding{left:4.5%;top:26.707%;width:86.9%}
+.hero .title .tl-day{left:33.3%;top:56.779%;width:32.6%}
+.hero .title.play .tl-our{animation:titleInL 1.3s ease-out both}
+.hero .title.play .tl-wedding{animation:titleInR 1.3s ease-out .12s both}
+.hero .title.play .tl-day{animation:titleInL 1.3s ease-out .24s both}
+@keyframes titleInL{from{opacity:0;transform:translateX(-42px)}to{opacity:1;transform:translateX(0)}}
+@keyframes titleInR{from{opacity:0;transform:translateX(42px)}to{opacity:1;transform:translateX(0)}}
 .hero .hfoot{position:absolute;left:0;right:0;bottom:44px;z-index:2;text-align:center;color:#FFF9F0}
 .hero .hfoot .d{font-family:var(--en);font-size:15px;letter-spacing:.30em;text-indent:.30em}
 .hero .hfoot .v{margin-top:6px;font-size:11px;letter-spacing:.18em;text-indent:.18em;opacity:.88;font-weight:300}
@@ -350,14 +353,16 @@ a{color:inherit;text-decoration:none}
 .rv.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   .rv{opacity:1;transform:none;transition:none}
-  .hero .title,.hero .title.play{animation:none;opacity:1;transform:translateX(-50%)}
+  .hero .title,.hero .title.play{animation:none}
+  .hero .title .tl,.hero .title.play .tl{animation:none;opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
 </style>
 </head>
 <body>
 
-<button class="bgm" id="bgm" aria-label="배경음악 재생" aria-pressed="false">
+<audio id="bgm" src="assets/new/bgm.mp3" loop preload="auto"></audio>
+<button class="bgm" id="bgmBtn" aria-label="배경음악 재생" aria-pressed="false">
   <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
   <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>
 </button>
@@ -367,10 +372,20 @@ a{color:inherit;text-decoration:none}
   <!-- 1. 대문 -->
   <section class="hero" id="top">
     <picture><source srcset="assets/new/hero.webp" type="image/webp"><img class="bg" src="assets/new/hero.jpg" alt="고광일과 주현영의 웨딩 사진" fetchpriority="high"></picture>
-    <picture class="title">
-      <source srcset="assets/new/title-our-wedding-day.webp" type="image/webp">
-      <img src="assets/new/title-our-wedding-day.png" alt="Our wedding day">
-    </picture>
+    <div class="title" role="img" aria-label="Our wedding day">
+      <picture class="tl tl-our">
+        <source srcset="assets/new/title-our.webp" type="image/webp">
+        <img src="assets/new/title-our.png" alt="">
+      </picture>
+      <picture class="tl tl-wedding">
+        <source srcset="assets/new/title-wedding.webp" type="image/webp">
+        <img src="assets/new/title-wedding.png" alt="">
+      </picture>
+      <picture class="tl tl-day">
+        <source srcset="assets/new/title-day.webp" type="image/webp">
+        <img src="assets/new/title-day.png" alt="">
+      </picture>
+    </div>
     <div class="hfoot">
       <p class="d">2027. 03. 06 SAT</p>
       <p class="v">부천 세이브존 라비에벨</p>
@@ -999,88 +1014,51 @@ a{color:inherit;text-decoration:none}
     $$('.rv').forEach(function(el){ el.classList.add('on') });
   }
 
-  /* ── BGM : 오르골 ─────────────────────────────── */
-  var bgmBtn=$('#bgm');
-  var BGM=(function(){
-    var ctx=null,master=null,timer=null,nextT=0,step=0,on=false;
-    var SEMI={C:0,'C#':1,D:2,'D#':3,E:4,F:5,'F#':6,G:7,'G#':8,A:9,'A#':10,B:11};
-    function hz(n){ var m=/^([A-G]#?)(-?\d)$/.exec(n);
-      return 440*Math.pow(2,((SEMI[m[1]]+(+m[2]+1)*12)-69)/12) }
-    var PROG=[
-      {bass:'C3', arp:['C4','G4','E4','C5','E4','G4']},
-      {bass:'G2', arp:['B3','G4','D4','B4','D4','G4']},
-      {bass:'A2', arp:['A3','E4','C4','A4','C4','E4']},
-      {bass:'F2', arp:['F3','C4','A3','F4','A3','C4']}
-    ];
-    var BPM=62, EIGHTH=60/BPM/2;
-    function init(){
-      var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false;
-      ctx=new AC();
-      master=ctx.createGain(); master.gain.value=0.0001; master.connect(ctx.destination);
-      var d=ctx.createDelay(1), lp=ctx.createBiquadFilter(), fb=ctx.createGain(), wet=ctx.createGain();
-      d.delayTime.value=0.34; lp.type='lowpass'; lp.frequency.value=2600;
-      fb.gain.value=0.26; wet.gain.value=0.3;
-      master.connect(d); d.connect(lp); lp.connect(fb); fb.connect(d);
-      lp.connect(wet); wet.connect(ctx.destination);
-      return true;
+  /* ── BGM : Antifreeze (mp3) ───────────────────── */
+  var bgmEl=$('#bgm'), bgmBtn=$('#bgmBtn');
+  var bgmUserPaused=false, bgmGestureBound=false;
+  function bgmUI(on){
+    bgmBtn.classList.toggle('on', !!on);
+    bgmBtn.setAttribute('aria-pressed', on?'true':'false');
+    bgmBtn.setAttribute('aria-label', on?'배경음악 정지':'배경음악 재생');
+  }
+  function bgmBindGesture(){
+    if(bgmGestureBound) return; bgmGestureBound=true;
+    document.addEventListener('touchstart', onBgmGesture, {passive:true});
+    document.addEventListener('click', onBgmGesture);
+    document.addEventListener('keydown', onBgmGesture);
+  }
+  function bgmUnbindGesture(){
+    if(!bgmGestureBound) return; bgmGestureBound=false;
+    document.removeEventListener('touchstart', onBgmGesture, {passive:true});
+    document.removeEventListener('click', onBgmGesture);
+    document.removeEventListener('keydown', onBgmGesture);
+  }
+  function onBgmGesture(e){
+    if(bgmUserPaused){ bgmUnbindGesture(); return; }
+    if(!bgmEl.paused){ bgmUnbindGesture(); return; }
+    if(e && e.target && e.target.closest && e.target.closest('#bgmBtn')) return;
+    bgmPlay();
+  }
+  function bgmPlay(){
+    if(!bgmEl.paused) return;
+    var p;
+    try{ p=bgmEl.play(); }catch(err){ bgmUI(false); if(!bgmUserPaused) bgmBindGesture(); return; }
+    if(p && p.then){
+      p.then(function(){ bgmUI(true); bgmUnbindGesture(); })
+       .catch(function(){ bgmUI(false); if(!bgmUserPaused) bgmBindGesture(); });
+    }else{
+      bgmUI(!bgmEl.paused);
     }
-    function bell(t,freq,dur,vol){
-      var g=ctx.createGain();
-      g.gain.setValueAtTime(0.0001,t);
-      g.gain.linearRampToValueAtTime(vol,t+0.012);
-      g.gain.exponentialRampToValueAtTime(0.0006,t+dur);
-      g.connect(master);
-      [[1,1],[2.005,0.22],[3.01,0.07]].forEach(function(p){
-        var o=ctx.createOscillator(), gg=ctx.createGain();
-        o.type='sine'; o.frequency.value=freq*p[0]; gg.gain.value=p[1];
-        o.connect(gg); gg.connect(g); o.start(t); o.stop(t+dur+0.05);
-      });
-    }
-    function padNote(t,freqs,dur){
-      freqs.forEach(function(fr){
-        var o=ctx.createOscillator(), g=ctx.createGain();
-        o.type='triangle'; o.frequency.value=fr;
-        g.gain.setValueAtTime(0.0001,t);
-        g.gain.linearRampToValueAtTime(0.024,t+dur*0.4);
-        g.gain.linearRampToValueAtTime(0.0001,t+dur);
-        o.connect(g); g.connect(master); o.start(t); o.stop(t+dur+0.05);
-      });
-    }
-    function tickNote(){
-      if(!ctx) return;
-      while(nextT<ctx.currentTime+0.6){
-        var bar=Math.floor(step/6)%PROG.length, i=step%6, p=PROG[bar];
-        if(i===0){ padNote(nextT,[hz(p.bass)*2,hz(p.arp[0]),hz(p.arp[2])],EIGHTH*6); bell(nextT,hz(p.bass),1.8,0.19) }
-        bell(nextT,hz(p.arp[i]),1.5,i%3===0?0.18:0.11);
-        nextT+=EIGHTH; step++;
-      }
-    }
-    function start(){
-      if(on) return true;
-      if(!ctx&&!init()) return false;
-      if(ctx.state==='suspended') ctx.resume();
-      on=true; nextT=ctx.currentTime+0.12; step=0;
-      master.gain.cancelScheduledValues(ctx.currentTime);
-      master.gain.setValueAtTime(0.0001,ctx.currentTime);
-      master.gain.linearRampToValueAtTime(0.85,ctx.currentTime+1.6);
-      tickNote(); timer=setInterval(tickNote,200);
-      bgmBtn.classList.add('on'); bgmBtn.setAttribute('aria-pressed','true');
-      bgmBtn.setAttribute('aria-label','배경음악 정지');
-      return true;
-    }
-    function stop(){
-      if(!on) return;
-      on=false;
-      master.gain.cancelScheduledValues(ctx.currentTime);
-      master.gain.setValueAtTime(master.gain.value||0.85,ctx.currentTime);
-      master.gain.linearRampToValueAtTime(0.0001,ctx.currentTime+0.7);
-      clearInterval(timer); timer=null;
-      bgmBtn.classList.remove('on'); bgmBtn.setAttribute('aria-pressed','false');
-      bgmBtn.setAttribute('aria-label','배경음악 재생');
-    }
-    return {start:start,stop:stop,isOn:function(){return on}};
-  })();
-  bgmBtn.addEventListener('click',function(){ BGM.isOn()?BGM.stop():BGM.start() });
+  }
+  bgmEl.addEventListener('play', function(){ bgmUI(true); });
+  bgmEl.addEventListener('pause', function(){ bgmUI(false); });
+  bgmBtn.addEventListener('click', function(){
+    if(bgmEl.paused){ bgmUserPaused=false; bgmPlay(); }
+    else { bgmUserPaused=true; bgmUnbindGesture(); bgmEl.pause(); }
+  });
+  // 페이지 진입 시 자동 재생 시도 → 차단되면 첫 터치/클릭에서 1회 재개
+  bgmPlay();
 })();
 </script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js" crossorigin="anonymous"></script>
