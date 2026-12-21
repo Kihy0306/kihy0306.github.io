@@ -150,14 +150,13 @@ a{color:inherit;text-decoration:none}
 .card{flex:0 0 100%;display:flex;justify-content:center;scroll-snap-align:center;padding:0 30px}
 .card .inner{width:100%;background:var(--card);border:1px solid var(--line);
   box-shadow:0 14px 26px -22px rgba(0,0,0,.16);overflow:hidden}
-.card .pic{background:#fff;line-height:0}
-.card .pic img{width:100%;height:auto;display:block}
-.card .pic.ill{padding:26px 8px 10px;background:linear-gradient(180deg,#FBFBFB,#F4F4F4)}
-.card .pic.ill picture{display:block;width:66%;margin:0 auto}
-.card .pic.ill img{width:100%;margin:0;filter:drop-shadow(0 8px 12px rgba(90,66,40,.12))}
-.card .pic.photo{aspect-ratio:4/3;overflow:hidden}
-.card .pic.photo picture{display:block;width:100%;height:100%}
-.card .pic.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.card .pic{aspect-ratio:4/3;background:#fff;line-height:0;overflow:hidden}
+.card .pic picture{display:block;width:100%;height:100%}
+.card .pic img{width:100%;height:100%;display:block;object-fit:contain;object-position:50% 50%}
+.card .pic.ill{padding:12px 0 8px;background:linear-gradient(180deg,#FBFBFB,#F4F4F4)}
+.card .pic.ill img{filter:drop-shadow(0 8px 12px rgba(90,66,40,.12))}
+.card .pic.photo{overflow:hidden}
+.card .pic.photo img{object-fit:cover;object-position:50% 40%}
 .card .txt{padding:26px 22px 32px;text-align:center}
 .card .no{font-family:var(--en);font-size:11.5px;letter-spacing:.32em;color:var(--orange);font-weight:600}
 .card h3{margin-top:8px;font-size:15px;font-weight:700;letter-spacing:.06em;color:#221E1A}
@@ -945,7 +944,7 @@ a{color:inherit;text-decoration:none}
   }
 
   /* ── 갤러리 ───────────────────────────────────── */
-  var photos=['p08','p21','p19','p16','p01','p15','p13','p17','p12','p24','p07','p14','p18','p09','p06','p22','p02','p26','p04','p23','p05','p10','p20','p11','p25','p27','p03'];
+  var photos=['p16','p01','p17','p12','p18','p26','p11','p19','p10','p20','p27','p21','p24','p09','p22','p02','p23','p08','p15','p13','p07','p14','p06','p25','p04','p05','p03'];
   var grid=$('#grid');
   photos.forEach(function(n,i){
     var b=document.createElement('button');
