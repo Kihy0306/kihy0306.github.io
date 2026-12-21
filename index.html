@@ -171,13 +171,15 @@ a{color:inherit;text-decoration:none}
 .card p.meal-time b{font-size:19px;line-height:1.2;font-weight:700;letter-spacing:.03em;color:#221E1A;font-variant-numeric:tabular-nums}
 .card p.meal-line{margin-top:8px;font-size:13px;line-height:1.65;color:#221E1A;font-weight:500}
 .card p.meal-line + p.meal-line{margin-top:4px}
-.cardnav{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:24px}
-.cardnav button{width:36px;height:36px;display:flex;align-items:center;justify-content:center;
-  border:1px solid var(--line);border-radius:50%;color:var(--ink-2);transition:.25s}
-.cardnav button:disabled{opacity:.3}
-.cardnav button:active{background:rgba(206,138,76,.1)}
-.cardnav svg{width:9px;height:9px;stroke:currentColor;stroke-width:1.4;fill:none}
-.cardnav .cnt{font-family:var(--en);font-size:12px;letter-spacing:.18em;color:var(--ink-2);min-width:44px;text-align:center}
+.cardnav{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:28px}
+.cardnav button{width:46px;height:46px;display:flex;align-items:center;justify-content:center;
+  border:1px solid #DED6CA;border-radius:50%;background:#FFFFFF;color:#221E1A;
+  box-shadow:0 8px 16px -12px rgba(60,40,20,.4);transition:background .2s,opacity .2s}
+.cardnav button:disabled{opacity:.28;box-shadow:none}
+.cardnav button:active{background:#F7F2EA}
+.cardnav svg{width:17px;height:17px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cardnav .cnt{font-family:var(--kr);font-size:16px;font-weight:600;letter-spacing:.12em;text-indent:.12em;color:#221E1A;
+  min-width:70px;text-align:center;line-height:1;font-variant-numeric:tabular-nums}
 
 /* ── 5. gallery ──────────────────────────────────── */
 .gallery{padding:70px 0 74px;background:var(--paper-2)}
@@ -271,18 +273,19 @@ a{color:inherit;text-decoration:none}
 .gift-tab.on::after{transform:scaleX(1)}
 .gift-panel{margin-top:20px}
 .gift-panel[hidden]{display:none}
-.gift-card{padding:19px 20px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 24px -22px rgba(60,40,20,.55)}
+.gift-card{padding:20px 20px 20px;background:var(--card);border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 18px 28px -24px rgba(60,40,20,.5),0 1px 2px rgba(60,40,20,.04)}
 .gift-card + .gift-card{margin-top:12px}
-.gc-top{display:flex;justify-content:space-between;align-items:center;padding:0 2px 12px}
-.gc-rel{font-size:13px;font-weight:500;color:var(--ink);letter-spacing:.02em}
-.gc-name{font-size:13.5px;font-weight:700;color:#221E1A;letter-spacing:.02em}
-.gc-box{display:flex;align-items:center;gap:10px;padding:11px 12px 11px 14px;background:var(--field);border-radius:10px}
+.gc-top{display:flex;justify-content:space-between;align-items:center;padding:2px 2px 14px}
+.gc-rel{font-size:14px;font-weight:400;color:#221E1A;letter-spacing:.02em;line-height:1.4}
+.gc-name{font-size:14.5px;font-weight:600;color:#221E1A;letter-spacing:.02em;line-height:1.4}
+.gc-box{display:flex;align-items:center;gap:8px;padding:13px 10px 13px 16px;background:#F4F3F1;border:1px solid #EDEBE8;border-radius:10px}
 .gc-txt{flex:1;min-width:0}
-.gc-bank{display:block;font-size:11.5px;font-weight:500;color:var(--ink-3);line-height:1.4}
-.gc-num{display:block;margin-top:2px;font-size:14px;font-weight:600;color:#221E1A;letter-spacing:.01em;font-variant-numeric:tabular-nums;word-break:break-all}
-.gc-cpy{flex:0 0 auto;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;color:var(--ink-2)}
+.gc-bank{display:block;font-size:12px;font-weight:400;color:#8A8278;line-height:1.4}
+.gc-num{display:block;margin-top:3px;font-size:15.5px;font-weight:600;color:#221E1A;letter-spacing:.01em;line-height:1.35;font-variant-numeric:tabular-nums;word-break:break-all}
+.gc-cpy{flex:0 0 auto;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:10px;color:#4A4138}
 .gc-cpy:active{background:rgba(184,112,42,.12)}
-.gc-cpy svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.gc-cpy svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
 
 /* ── 9. guestbook (말풍선 채팅형) ─────────────────── */
 .guest{padding:70px 20px 72px;background:var(--paper-2)}
@@ -721,17 +724,24 @@ a{color:inherit;text-decoration:none}
     </div>
     <div class="gift-panel" data-panel="bride" role="tabpanel" hidden>
       <div class="gift-card">
-        <div class="gc-top"><span class="gc-rel">신부</span><span class="gc-name">주현영</span></div>
+        <div class="gc-top"><span class="gc-rel">신부 아버지</span><span class="gc-name">주범섭</span></div>
         <div class="gc-box">
-          <div class="gc-txt"><span class="gc-bank">은행</span><span class="gc-num">계좌번호 준비 중</span></div>
-          <button class="gc-cpy cpy" type="button" data-acct="" aria-label="신부 주현영 계좌번호 복사"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>
+          <div class="gc-txt"><span class="gc-bank">우리은행</span><span class="gc-num">308-08-379379</span></div>
+          <button class="gc-cpy cpy" type="button" data-acct="308-08-379379" aria-label="신부 아버지 주범섭 계좌번호 복사"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>
         </div>
       </div>
       <div class="gift-card">
         <div class="gc-top"><span class="gc-rel">신부 어머니</span><span class="gc-name">조미숙</span></div>
         <div class="gc-box">
-          <div class="gc-txt"><span class="gc-bank">은행</span><span class="gc-num">계좌번호 준비 중</span></div>
-          <button class="gc-cpy cpy" type="button" data-acct="" aria-label="신부 어머니 조미숙 계좌번호 복사"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>
+          <div class="gc-txt"><span class="gc-bank">우리은행</span><span class="gc-num">338-08-048543</span></div>
+          <button class="gc-cpy cpy" type="button" data-acct="338-08-048543" aria-label="신부 어머니 조미숙 계좌번호 복사"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>
+        </div>
+      </div>
+      <div class="gift-card">
+        <div class="gc-top"><span class="gc-rel">신부</span><span class="gc-name">주현영</span></div>
+        <div class="gc-box">
+          <div class="gc-txt"><span class="gc-bank">국민은행</span><span class="gc-num">318001-04-321252</span></div>
+          <button class="gc-cpy cpy" type="button" data-acct="318001-04-321252" aria-label="신부 주현영 계좌번호 복사"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>
         </div>
       </div>
     </div>
