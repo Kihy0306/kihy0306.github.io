@@ -1228,45 +1228,99 @@ a{color:inherit;text-decoration:none}
   $('#rsvpOpen').addEventListener('click',function(){ openSheet('#rsvpWrap') });
   playHeroTitle();  // 참석 의사 팝업 자동 오픈 제거 — 대문 타이틀은 진입 즉시 등장
 
-  /* ── 방명록 (말풍선 채팅형) ─────────────────────── */
-  var GB='guestbook_v1', GB_MAX=40;
+  /* ── 방명록 (말풍선 채팅형 · Supabase 서버 저장) ─────────────────────── */
+  var GB_URL='https://izmuajfbmmgeairdgmwa.supabase.co/rest/v1';
+  var GB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml6bXVhamZibW1nZWFpcmRnbXdhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwNDE4MTksImV4cCI6MjExMzYxNzgxOX0.cpgwifbibcz4txuTdx5E1RKnrZXtWmcIQlF-zFhDwmI';
+  var GB_MAX=40, GB_SALT='mocheng-gb-v1:';
+  var GB_LIST=[], GB_BUSY=false, GB_LOADED=false;
   var BUB_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14A2.5 2.5 0 0 1 21.5 7v6.5A2.5 2.5 0 0 1 19 16h-6.5L8 20v-4H5a2.5 2.5 0 0 1-2.5-2.5V7A2.5 2.5 0 0 1 5 4.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="8" cy="10.2" r="1" fill="currentColor"/><circle cx="12" cy="10.2" r="1" fill="currentColor"/><circle cx="16" cy="10.2" r="1" fill="currentColor"/></svg>';
-  function loadGB(){ try{ return JSON.parse(localStorage.getItem(GB)||'[]') }catch(e){ return [] } }
-  function saveGB(l){ try{ localStorage.setItem(GB,JSON.stringify(l)) }catch(e){} }
-  function renderGB(){
-    var list=loadGB(), box=$('#gbList');
-    box.innerHTML='';
-    if(!list.length){
-      var e=document.createElement('div');
-      e.className='bub empty';
-      e.textContent='아직 남겨진 마음이 없습니다. 첫 번째 축하를 남겨 주세요.';
-      box.appendChild(e); return;
+  function gbHeaders(extra){
+    var h={'apikey':GB_KEY,'Authorization':'Bearer '+GB_KEY};
+    if(extra) for(var k in extra) h[k]=extra[k];
+    return h;
+  }
+  function gbHash(pw){
+    var s=GB_SALT+String(pw);
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function(buf){
+      var b=new Uint8Array(buf), h='';
+      for(var i=0;i<b.length;i++) h+=(b[i]<16?'0':'')+b[i].toString(16);
+      return h;
+    });
+  }
+  function gbList(){
+    return fetch(GB_URL+'/guestbook?select=id,name,msg,created_at&order=created_at.asc',{headers:gbHeaders(),cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); });
+  }
+  function gbAdd(name,msg,pwHash){
+    return fetch(GB_URL+'/guestbook?select=id,name,msg,created_at',{method:'POST',headers:gbHeaders({'Content-Type':'application/json','Prefer':'return=representation'}),body:JSON.stringify({name:name,msg:msg,pw_hash:pwHash})})
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+      .then(function(rows){ return rows&&rows[0]; });
+  }
+  function gbDelete(id,pwHash){
+    return fetch(GB_URL+'/rpc/delete_guestbook',{method:'POST',headers:gbHeaders({'Content-Type':'application/json'}),body:JSON.stringify({p_id:id,p_pw_hash:pwHash})})
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); });
+  }
+  function gbFmt(iso){
+    var d=new Date(iso); if(isNaN(d.getTime())) return '';
+    var k=new Date(d.getTime()+9*3600*1000);
+    return (k.getUTCMonth()+1)+'.'+k.getUTCDate()+' '+pad(k.getUTCHours())+':'+pad(k.getUTCMinutes());
+  }
+  function gbRender(note){
+    var box=$('#gbList'); box.innerHTML='';
+    if(note){ var e=document.createElement('div'); e.className='bub empty'; e.textContent=note; box.appendChild(e); return; }
+    if(!GB_LIST.length){
+      var em=document.createElement('div');
+      em.className='bub empty';
+      em.textContent='아직 남겨진 마음이 없습니다. 첫 번째 축하를 남겨 주세요.';
+      box.appendChild(em); return;
     }
-    for(var i=list.length-1;i>=0;i--){
-      (function(it,idx){
-        var d=document.createElement('div');
-        d.className='bub';
-        var n=document.createElement('p'); n.className='n'; n.textContent=it.n;
-        var m=document.createElement('p'); m.className='m'; m.textContent=it.m;
+    for(var i=GB_LIST.length-1;i>=0;i--){
+      (function(it){
+        var d=document.createElement('div'); d.className='bub';
+        var n=document.createElement('p'); n.className='n'; n.textContent=it.name;
+        var m=document.createElement('p'); m.className='m'; m.textContent=it.msg;
         var ic=document.createElement('button');
         ic.type='button'; ic.className='bub-ic';
-        ic.setAttribute('aria-label',it.n+'님 메시지 삭제');
+        ic.setAttribute('aria-label',it.name+'님 메시지 삭제');
         ic.title='비밀번호로 삭제';
         ic.innerHTML=BUB_IC;
-        ic.addEventListener('click',function(){ deleteGB(idx) });
+        ic.addEventListener('click',function(){ gbAskDelete(it.id) });
         d.appendChild(n); d.appendChild(m); d.appendChild(ic);
         box.appendChild(d);
-      })(list[i],i);
+      })(GB_LIST[i]);
     }
   }
-  function deleteGB(idx){
-    var list=loadGB(), it=list[idx]; if(!it) return;
-    if(!it.pw){ toastMsg('비밀번호가 없는 예전 메시지는 삭제할 수 없어요'); return; }
+  function gbRefresh(silent){
+    if(!silent) gbRender('방명록을 불러오는 중...');
+    gbList().then(function(list){
+      GB_LIST=Array.isArray(list)?list:[];
+      GB_LOADED=true;
+      gbRender();
+    }).catch(function(){
+      if(!GB_LOADED) gbRender('방명록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
+    });
+  }
+  function gbAskDelete(id){
+    if(GB_BUSY) return;
     var pw=window.prompt('메시지를 삭제하려면 비밀번호를 입력해 주세요');
     if(pw===null) return;
-    if(String(pw)!==String(it.pw)){ toastMsg('비밀번호가 일치하지 않습니다'); return; }
-    list.splice(idx,1); saveGB(list); renderGB();
-    toastMsg('메시지를 삭제했습니다');
+    pw=String(pw).trim();
+    if(!pw){ toastMsg('비밀번호를 입력해 주세요'); return; }
+    if(!(window.crypto&&crypto.subtle&&crypto.subtle.digest)){ toastMsg('현재 브라우저에서는 삭제할 수 없어요'); return; }
+    GB_BUSY=true;
+    gbHash(pw).then(function(h){ return gbDelete(id,h); }).then(function(ok){
+      GB_BUSY=false;
+      if(ok===true){
+        GB_LIST=GB_LIST.filter(function(x){ return x.id!==id });
+        gbRender();
+        toastMsg('메시지를 삭제했습니다');
+      }else{
+        toastMsg('비밀번호가 일치하지 않습니다');
+      }
+    }).catch(function(){
+      GB_BUSY=false;
+      toastMsg('삭제하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+    });
   }
   var gbMsgEl=$('#gbMsg'), gbCountEl=$('#gbCount');
   function syncGBCount(){
@@ -1276,19 +1330,30 @@ a{color:inherit;text-decoration:none}
   gbMsgEl.addEventListener('input',syncGBCount);
   $('#gbForm').addEventListener('submit',function(e){
     e.preventDefault();
+    if(GB_BUSY) return;
     var n=$('#gbName').value.trim(), pw=$('#gbPw').value.trim(), m=$('#gbMsg').value.trim();
     if(!n){ toastMsg('이름을 적어 주세요'); $('#gbName').focus(); return; }
     if(!pw){ toastMsg('비밀번호를 적어 주세요'); $('#gbPw').focus(); return; }
     if(!m){ toastMsg('축하의 메시지를 적어 주세요'); $('#gbMsg').focus(); return; }
     if(m.length>GB_MAX) m=m.slice(0,GB_MAX);
-    var d=new Date();
-    var list=loadGB();
-    list.push({n:n,pw:pw,m:m,t:(d.getMonth()+1)+'.'+d.getDate()+' '+pad(d.getHours())+':'+pad(d.getMinutes())});
-    saveGB(list); renderGB();
-    $('#gbName').value=''; $('#gbPw').value=''; $('#gbMsg').value=''; syncGBCount();
-    toastMsg('메시지를 등록했습니다. 감사합니다!');
+    if(!(window.crypto&&crypto.subtle&&crypto.subtle.digest)){ toastMsg('현재 브라우저에서는 방명록을 등록할 수 없어요. 다른 브라우저로 열어 주세요.'); return; }
+    GB_BUSY=true;
+    var btn=$('.gb-send'); if(btn) btn.disabled=true;
+    gbHash(pw).then(function(h){ return gbAdd(n,m,h); }).then(function(item){
+      if(!item||!item.id) throw new Error('bad');
+      GB_LIST.push({id:String(item.id),name:String(item.name),msg:String(item.msg),created_at:item.created_at});
+      gbRender();
+      $('#gbName').value=''; $('#gbPw').value=''; $('#gbMsg').value=''; syncGBCount();
+      toastMsg('메시지를 등록했습니다. 감사합니다!');
+    }).catch(function(){
+      toastMsg('등록하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+    }).then(function(){ GB_BUSY=false; if(btn) btn.disabled=false; });
   });
-  syncGBCount(); renderGB();
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState!=='visible') return;
+    gbRefresh(GB_LOADED);
+  });
+  syncGBCount(); gbRefresh(false);
 
   /* ── 공유 ─────────────────────────────────────── */
   var SITE=(function(){
