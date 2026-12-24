@@ -288,41 +288,7 @@ a{color:inherit;text-decoration:none}
 .gc-cpy:active{background:rgba(184,112,42,.12)}
 .gc-cpy svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
 
-/* ── 9. guestbook (말풍선 채팅형) ─────────────────── */
-.guest{padding:70px 20px 72px;background:var(--paper-2)}
-.gb-top{margin-top:18px;padding:15px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);
-  text-align:center;font-size:13.5px;font-weight:500;letter-spacing:.01em;color:#221E1A;
-  box-shadow:0 10px 24px -20px rgba(0,0,0,.18)}
-.gb-form{margin-top:14px}
-.gb-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.gb-form input,.gb-form textarea{width:100%;font:inherit;font-size:13.5px;color:var(--ink);
-  background:var(--field);border:1px solid var(--line);border-radius:14px;padding:13px 14px;resize:none;outline:none}
-.gb-form input:focus,.gb-form textarea:focus{border-color:#D9A2AA}
-.gb-form input::placeholder,.gb-form textarea::placeholder{color:#8C8377}
-.gb-form textarea{margin-top:8px;height:62px;line-height:1.6;display:block}
-.gb-count{margin-top:6px;text-align:right;font-size:11px;letter-spacing:.02em;color:#8C8377;font-variant-numeric:tabular-nums}
-.gb-send{display:flex;align-items:center;justify-content:center;gap:6px;margin:12px auto 0;
-  padding:12px 28px;border-radius:100px;background:var(--card);border:1px solid var(--line);
-  color:#2A241E;font-size:13px;font-weight:500;letter-spacing:.02em;
-  box-shadow:0 10px 20px -14px rgba(0,0,0,.2)}
-.gb-send:active{background:#F4F4F4}
-.gb-list{margin-top:26px;display:flex;flex-direction:column;gap:14px;align-items:stretch}
-.bub{position:relative;width:82%;padding:19px 20px 18px;border-radius:24px;background:var(--card);
-  border:1px solid var(--line);box-shadow:0 10px 24px -20px rgba(0,0,0,.16);text-align:left}
-.bub:nth-child(odd){align-self:flex-start}
-.bub:nth-child(even){align-self:flex-end}
-.bub .n{font-size:12px;letter-spacing:.03em;color:#7E756B;font-weight:500;padding-right:36px}
-.bub .m{margin-top:8px;font-size:14.5px;line-height:1.7;color:#221E1A;white-space:pre-wrap;word-break:break-word}
-.bub-ic{position:absolute;top:15px;right:15px;width:34px;height:34px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--line);
-  box-shadow:0 4px 10px -6px rgba(0,0,0,.18);color:#4A4138}
-.bub-ic:active{background:#F4F4F4}
-.bub-ic svg{width:16px;height:16px;display:block}
-.bub.empty{width:auto;max-width:100%;align-self:center;margin:0 auto;text-align:center;background:transparent;
-  border:1px dashed var(--line);border-radius:16px;box-shadow:none;color:var(--ink-2);font-size:12px;padding:16px 20px}
-.gb-hint{margin-top:14px;text-align:center;font-size:10.5px;letter-spacing:.02em;color:#8C8377}
-
-/* ── 10. share ───────────────────────────────────── */
+/* ── 9. share ────────────────────────────────────── */
 .share{padding:52px 30px 60px;background:var(--paper);text-align:center}
 .kakao{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
   padding:15px 0;border-radius:100px;background:#FEE500;color:#3B1E1E;
@@ -332,7 +298,7 @@ a{color:inherit;text-decoration:none}
 .share .copy{margin-top:14px;font-size:12px;font-weight:500;letter-spacing:.08em;color:var(--ink-2);
   border-bottom:1px solid var(--line);padding-bottom:2px}
 
-/* ── 11. ending (영화 엔딩 크레딧) ─────────────────── */
+/* ── 10. ending (영화 엔딩 크레딧) ────────────────── */
 .ending{position:relative;min-height:100vh;display:flex;flex-direction:column;
   align-items:center;justify-content:flex-start;text-align:center;color:#FCF6EC;overflow:hidden;padding:88px 30px 30px}
 .ending .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
@@ -769,24 +735,7 @@ a{color:inherit;text-decoration:none}
     </div>
   </section>
 
-  <!-- 9. 방명록 (말풍선 채팅형) -->
-  <section class="guest" id="guest">
-    <p class="eyebrow reveal">Guest Book</p>
-    <p class="gb-top reveal">신랑신부에게 축하메시지를 남겨주세요 ♡</p>
-    <form class="gb-form reveal" id="gbForm">
-      <div class="gb-row">
-        <input type="text" id="gbName" maxlength="12" placeholder="이름" autocomplete="name">
-        <input type="password" id="gbPw" maxlength="8" placeholder="비밀번호" inputmode="numeric" autocomplete="off">
-      </div>
-      <textarea id="gbMsg" maxlength="40" placeholder="Message... (40자 이내)"></textarea>
-      <p class="gb-count" id="gbCount">남은 글자 40</p>
-      <button class="gb-send" type="submit">💬 메시지 등록</button>
-    </form>
-    <div class="gb-list reveal" id="gbList"></div>
-    <p class="gb-hint reveal">말풍선 아이콘을 누르면 비밀번호로 내 글을 삭제할 수 있어요</p>
-  </section>
-
-  <!-- 10. 공유 -->
+  <!-- 9. 공유 (방명록 섹션은 2026-12-24 화면에서 제거 · 복구 소스는 커밋 ca3977c, Supabase DB는 그대로 유지) -->
   <section class="share">
     <button class="kakao reveal" id="kakaoBtn">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.2 4.7 6.6-.2.7-.7 2.6-.8 3 0 .1.1.2.2.1.3-.1 2.7-1.8 3.4-2.3.8.1 1.6.2 2.5.2 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>
@@ -795,7 +744,7 @@ a{color:inherit;text-decoration:none}
     <button class="copy reveal" id="copyLink">링크 복사</button>
   </section>
 
-  <!-- 11. 엔딩 (크레딧 롤) -->
+  <!-- 10. 엔딩 (크레딧 롤) -->
   <section class="ending" id="ending">
     <img class="bg" src="assets/web/photos/p04.jpg" alt="" loading="lazy">
     <div class="in reveal">
@@ -1227,133 +1176,6 @@ a{color:inherit;text-decoration:none}
   });
   $('#rsvpOpen').addEventListener('click',function(){ openSheet('#rsvpWrap') });
   playHeroTitle();  // 참석 의사 팝업 자동 오픈 제거 — 대문 타이틀은 진입 즉시 등장
-
-  /* ── 방명록 (말풍선 채팅형 · Supabase 서버 저장) ─────────────────────── */
-  var GB_URL='https://izmuajfbmmgeairdgmwa.supabase.co/rest/v1';
-  var GB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml6bXVhamZibW1nZWFpcmRnbXdhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwNDE4MTksImV4cCI6MjExMzYxNzgxOX0.cpgwifbibcz4txuTdx5E1RKnrZXtWmcIQlF-zFhDwmI';
-  var GB_MAX=40, GB_SALT='mocheng-gb-v1:';
-  var GB_LIST=[], GB_BUSY=false, GB_LOADED=false;
-  var BUB_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14A2.5 2.5 0 0 1 21.5 7v6.5A2.5 2.5 0 0 1 19 16h-6.5L8 20v-4H5a2.5 2.5 0 0 1-2.5-2.5V7A2.5 2.5 0 0 1 5 4.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="8" cy="10.2" r="1" fill="currentColor"/><circle cx="12" cy="10.2" r="1" fill="currentColor"/><circle cx="16" cy="10.2" r="1" fill="currentColor"/></svg>';
-  function gbHeaders(extra){
-    var h={'apikey':GB_KEY,'Authorization':'Bearer '+GB_KEY};
-    if(extra) for(var k in extra) h[k]=extra[k];
-    return h;
-  }
-  function gbHash(pw){
-    var s=GB_SALT+String(pw);
-    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function(buf){
-      var b=new Uint8Array(buf), h='';
-      for(var i=0;i<b.length;i++) h+=(b[i]<16?'0':'')+b[i].toString(16);
-      return h;
-    });
-  }
-  function gbList(){
-    return fetch(GB_URL+'/guestbook?select=id,name,msg,created_at&order=created_at.asc',{headers:gbHeaders(),cache:'no-store'})
-      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); });
-  }
-  function gbAdd(name,msg,pwHash){
-    return fetch(GB_URL+'/guestbook?select=id,name,msg,created_at',{method:'POST',headers:gbHeaders({'Content-Type':'application/json','Prefer':'return=representation'}),body:JSON.stringify({name:name,msg:msg,pw_hash:pwHash})})
-      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
-      .then(function(rows){ return rows&&rows[0]; });
-  }
-  function gbDelete(id,pwHash){
-    return fetch(GB_URL+'/rpc/delete_guestbook',{method:'POST',headers:gbHeaders({'Content-Type':'application/json'}),body:JSON.stringify({p_id:id,p_pw_hash:pwHash})})
-      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); });
-  }
-  function gbFmt(iso){
-    var d=new Date(iso); if(isNaN(d.getTime())) return '';
-    var k=new Date(d.getTime()+9*3600*1000);
-    return (k.getUTCMonth()+1)+'.'+k.getUTCDate()+' '+pad(k.getUTCHours())+':'+pad(k.getUTCMinutes());
-  }
-  function gbRender(note){
-    var box=$('#gbList'); box.innerHTML='';
-    if(note){ var e=document.createElement('div'); e.className='bub empty'; e.textContent=note; box.appendChild(e); return; }
-    if(!GB_LIST.length){
-      var em=document.createElement('div');
-      em.className='bub empty';
-      em.textContent='아직 남겨진 마음이 없습니다. 첫 번째 축하를 남겨 주세요.';
-      box.appendChild(em); return;
-    }
-    for(var i=GB_LIST.length-1;i>=0;i--){
-      (function(it){
-        var d=document.createElement('div'); d.className='bub';
-        var n=document.createElement('p'); n.className='n'; n.textContent=it.name;
-        var m=document.createElement('p'); m.className='m'; m.textContent=it.msg;
-        var ic=document.createElement('button');
-        ic.type='button'; ic.className='bub-ic';
-        ic.setAttribute('aria-label',it.name+'님 메시지 삭제');
-        ic.title='비밀번호로 삭제';
-        ic.innerHTML=BUB_IC;
-        ic.addEventListener('click',function(){ gbAskDelete(it.id) });
-        d.appendChild(n); d.appendChild(m); d.appendChild(ic);
-        box.appendChild(d);
-      })(GB_LIST[i]);
-    }
-  }
-  function gbRefresh(silent){
-    if(!silent) gbRender('방명록을 불러오는 중...');
-    gbList().then(function(list){
-      GB_LIST=Array.isArray(list)?list:[];
-      GB_LOADED=true;
-      gbRender();
-    }).catch(function(){
-      if(!GB_LOADED) gbRender('방명록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
-    });
-  }
-  function gbAskDelete(id){
-    if(GB_BUSY) return;
-    var pw=window.prompt('메시지를 삭제하려면 비밀번호를 입력해 주세요');
-    if(pw===null) return;
-    pw=String(pw).trim();
-    if(!pw){ toastMsg('비밀번호를 입력해 주세요'); return; }
-    if(!(window.crypto&&crypto.subtle&&crypto.subtle.digest)){ toastMsg('현재 브라우저에서는 삭제할 수 없어요'); return; }
-    GB_BUSY=true;
-    gbHash(pw).then(function(h){ return gbDelete(id,h); }).then(function(ok){
-      GB_BUSY=false;
-      if(ok===true){
-        GB_LIST=GB_LIST.filter(function(x){ return x.id!==id });
-        gbRender();
-        toastMsg('메시지를 삭제했습니다');
-      }else{
-        toastMsg('비밀번호가 일치하지 않습니다');
-      }
-    }).catch(function(){
-      GB_BUSY=false;
-      toastMsg('삭제하지 못했습니다. 잠시 후 다시 시도해 주세요.');
-    });
-  }
-  var gbMsgEl=$('#gbMsg'), gbCountEl=$('#gbCount');
-  function syncGBCount(){
-    var left=GB_MAX-(gbMsgEl.value||'').length;
-    gbCountEl.textContent='남은 글자 '+Math.max(0,left);
-  }
-  gbMsgEl.addEventListener('input',syncGBCount);
-  $('#gbForm').addEventListener('submit',function(e){
-    e.preventDefault();
-    if(GB_BUSY) return;
-    var n=$('#gbName').value.trim(), pw=$('#gbPw').value.trim(), m=$('#gbMsg').value.trim();
-    if(!n){ toastMsg('이름을 적어 주세요'); $('#gbName').focus(); return; }
-    if(!pw){ toastMsg('비밀번호를 적어 주세요'); $('#gbPw').focus(); return; }
-    if(!m){ toastMsg('축하의 메시지를 적어 주세요'); $('#gbMsg').focus(); return; }
-    if(m.length>GB_MAX) m=m.slice(0,GB_MAX);
-    if(!(window.crypto&&crypto.subtle&&crypto.subtle.digest)){ toastMsg('현재 브라우저에서는 방명록을 등록할 수 없어요. 다른 브라우저로 열어 주세요.'); return; }
-    GB_BUSY=true;
-    var btn=$('.gb-send'); if(btn) btn.disabled=true;
-    gbHash(pw).then(function(h){ return gbAdd(n,m,h); }).then(function(item){
-      if(!item||!item.id) throw new Error('bad');
-      GB_LIST.push({id:String(item.id),name:String(item.name),msg:String(item.msg),created_at:item.created_at});
-      gbRender();
-      $('#gbName').value=''; $('#gbPw').value=''; $('#gbMsg').value=''; syncGBCount();
-      toastMsg('메시지를 등록했습니다. 감사합니다!');
-    }).catch(function(){
-      toastMsg('등록하지 못했습니다. 잠시 후 다시 시도해 주세요.');
-    }).then(function(){ GB_BUSY=false; if(btn) btn.disabled=false; });
-  });
-  document.addEventListener('visibilitychange',function(){
-    if(document.visibilityState!=='visible') return;
-    gbRefresh(GB_LOADED);
-  });
-  syncGBCount(); gbRefresh(false);
 
   /* ── 공유 ─────────────────────────────────────── */
   var SITE=(function(){
